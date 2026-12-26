@@ -690,3 +690,7 @@ directions type-safe and test a two-way Number-to-String round trip.
 
 - Continue to [Path Effect Script Protocol](/rive/protocols/path-effect-protocol)
 - Need a refresher? Review [Quick Reference](/quick-reference)
+
+## Authored converters and script converters
+
+The 68fb9d79c264 runtime adds authored string-template arguments/delimiters and recursively bound converter graphs. These are not a Luau StringTemplate constructor or a change from convert/reverseConvert to a different script protocol. Validate actual nested binding and trigger behavior in exported files; avoid deriving callable methods from serialized class/property names.

@@ -23,9 +23,9 @@ Use this page when you need exact boundaries such as:
 - "Where do script inputs actually come from?"
 
 :::info Runtime baseline
-Matrix details use the accepted direct Web boundary `2.42.1` -> C++
-`runtime-v0.1.384`; current editor-only and later-source findings are labelled
-separately. GPU callback guidance remains rollout-dependent. Web `2.42.1` adds
+Matrix details use the accepted direct Web boundary `2.61.0` -> C++
+`68fb9d79c264`; current editor-only and later-source findings are labelled
+separately. GPU callback guidance remains rollout-dependent. Web `2.61.0` includes
 a separate experimental, default-off `enableGPUCanvas` import option at the
 JavaScript host layer; it is not a Luau callback or LSP declaration. For
 versioned API tracking, see
@@ -39,7 +39,7 @@ editor Luau protocols, but serialized host fields, implemented-method
 bits, `scriptProtocolValue`, dependency verification, module IDs, and RASC
 workspace messages are not callable APIs. Native host methods such as
 `StateMachineInstance:keyInput` and module trace labels are also not Luau
-contracts. `Context.log` is a current editor property, while the exact target's
+contracts. `Context.log` is a documented editor property, while the exact target's
 C++ Luau Context has no matching dispatch.
 
 An authored utility module is a `ScriptAsset` marked as a module and is loaded
@@ -57,11 +57,12 @@ This is the quickest way to see all runtime callback parameters by script type.
 
 | Script Type | Required Callbacks | Callback Parameters You Get |
 |-------------|--------------------|-----------------------------|
-| **Node** | `init`; `draw` only when rendering | `context: Context` (`init`), `renderer: Renderer` (`draw`), Canvas/GPUCanvas work merged into `draw`, `seconds: number` (`advance`), `event: PointerEvent` (`pointerDown/Move/Up/Exit`), current Editor-reference gamepad payloads (`gamepadConnected/Event/Disconnected`); source/runtime-only keyboard/text callbacks are tracked separately |
+| **Node** | `init`; `draw` only when rendering | `context: Context` (`init`), `renderer: Renderer` (`draw`), Canvas/GPUCanvas work merged into `draw`, `seconds: number` (`advance`), `event: PointerEvent` (`pointerDown/Move/Up/Exit`), `event: ScrollEvent` (`pointerScroll`), previously tested Editor-reference gamepad payloads (`gamepadConnected/Event/Disconnected`); source/runtime-only keyboard/text callbacks are tracked separately |
 | **Layout** | `init`; `resize` is optional | `context: Context` (`init`), `size: Vector` and `displayScale: number` (`resize`; old two-parameter callbacks remain compatible), `renderer: Renderer` (`draw`), Canvas/GPUCanvas work merged into `draw`, `seconds: number` (`advance`) |
 | **Converter** | `convert`, `reverseConvert` | `input: DataInputs` (`convert`), `input: DataOutput` (`reverseConvert`), optional `context: Context` (`init`), optional `seconds: number` (`advance`) |
 | **Path Effect** | `update` | `inPath: PathData` + `node: NodeReadData` (`update`), `seconds: number` (`advance`), optional `context: Context` (`init`) |
 | **ListenerAction** | `performAction` | `listenerContext: ListenerContext` (`performAction`), optional `context: Context` (`init`) |
+| **[Transition](/rive/protocols/transition-protocol)** | `advance`, `draw` | Temporary outgoing and incoming children, direction in `changed`, elapsed seconds in `advance`, renderer in `draw` |
 | **TransitionCondition** | `evaluate` | no parameters (`evaluate`), optional `context: Context` (`init`) |
 | **Util** | none | no lifecycle callback params (module table only) |
 | **Test** | `setup(test: Tester)` | `test: Tester`, and `expect` inside each `test.case(...)` |
@@ -88,7 +89,7 @@ Legend: `✅` supported, `⚠️` conditional/indirect, `❌` not supported.
 | Access `Context` in `init` | ✅ | ✅ | ✅ | ✅ |
 | Custom render with `Renderer` | ✅ | ✅ | ❌ | ❌ |
 | Offscreen `Canvas` / `GPUCanvas` render work inside `draw` | ⚠️ 5 | ⚠️ 5 | ❌ | ❌ |
-| Receive `PointerEvent` directly | ✅ | ❌ | ❌ | ❌ |
+| Receive `PointerEvent` directly | ✅ | ✅ | ❌ | ❌ |
 | Transform host `PathData` geometry | ❌ | ❌ | ❌ | ✅ |
 | Has per-frame callback | ✅ | ✅ | ⚠️ 4 | ✅ |
 | Importable via `require()` | ❌ | ❌ | ❌ | ❌ |
@@ -113,7 +114,7 @@ Notes:
 2. ListenerAction scripts are event-driven (`performAction(listenerContext)`). Pointer data is accessed through listener context when the listener event carries it.
 3. TransitionCondition scripts often use threshold-style inputs plus ViewModel/context state to decide `evaluate()`.
 4. Converter scripts can optionally define `advance(self, seconds)` for time-based conversion logic, but many converters are purely data-driven.
-5. Node and Layout scripts merge offscreen `Canvas`/Early Access `GPUCanvas` render passes into `draw(self, renderer)` and composite the resulting image there. The retired `drawCanvas` name must not be added to new scripts.
+5. Node and Layout scripts merge offscreen `Canvas`/host-dependent `GPUCanvas` render passes into `draw(self, renderer)` and composite the resulting image there. The retired `drawCanvas` name must not be added to new scripts. Source/docs support does not prove the editor/export tier.
 
 ### 2C) Script-by-Script Boundaries
 
@@ -124,6 +125,7 @@ Notes:
 | Converter | Data transformation between binding endpoints | No rendering, no pointer handlers, no host path geometry |
 | Path Effect | Direct path-geometry transformation of attached stroke/fill | No `Renderer` drawing callback for arbitrary scene rendering |
 | ListenerAction | State-machine listener reactions with typed `ListenerContext` branching (`is...` / `as...`) | No per-frame lifecycle, no rendering |
+| Transition | Composite outgoing and incoming children | Container chooses the active child |
 | TransitionCondition | Custom boolean gating for state transitions | No rendering, no pointer event callback parameter |
 | Util | Shared reusable code via `require()` | No lifecycle callbacks, cannot attach directly |
 | Test | Unit-test harness for util logic | Not an attached runtime behavior script |
@@ -135,12 +137,7 @@ Notes:
 3. **Nesting a Node script under a shape or group affects hierarchy behavior, not callback shape**. It changes local transform, inherited opacity, and draw order, but it does not pass an implicit host `NodeData` or parent `PathData` into Node callbacks.
 4. **`Listener<T>` is not a script type**; it is a function signature used by `addListener()`/`removeListener()` APIs.
 5. **Util/Test scripts are non-attached scripts**: Util is imported code; Test is manual test execution.
-6. **ListenerContext payload detail is not uniform across kinds**. In the
-   August 14 current Editor reference, `ReportedEvent`, `ViewModelChange`, and
-   `NoneEvent` expose no public fields, while gamepad payloads use three
-   distinct connected/event/disconnected types with full state on the first
-   two. Historical `*Invocation` wrapper names belong to pinned runtime source,
-   not current Editor-authored examples.
+6. **ListenerContext payload detail is not uniform across kinds**. The December reference exposes `ReportedEvent.delaySeconds`, agreeing with exact 68fb9d79c264 source. ViewModelChange/NoneEvent remain presence/kind wrappers; gamepad uses separate connected/event/disconnected payloads. Historical *Invocation names are not the names for new editor-authored examples.
 
 ---
 
@@ -148,7 +145,7 @@ Notes:
 
 | Protocol | Callback Surface | Current Guidance |
 |---|---|---|
-| ScriptedInterpolator | `transform(factor)`, `transformValue(from, to, factor)` | Runtime-backed in current baseline; use for custom interpolation/easing logic, with linear fallback when omitted or failing |
+| ScriptedInterpolator | `transform(factor)`, `transformValue(from, to, factor)` | Runtime-backed in Web 2.61.0; use for custom interpolation/easing logic, with linear fallback when omitted or failing |
 
 ---
 
@@ -157,11 +154,12 @@ Notes:
 | Need | Use |
 |------|-----|
 | Draw custom graphics every frame | **Node** (`draw`, optional `advance`) |
-| Render GPU shader effects or post-processing | **Node** or **Layout** with merged `draw` + `GPUCanvas`, Early Access / rollout-dependent |
+| Render GPU shader effects or post-processing | **Node** or **Layout** with merged `draw` + `GPUCanvas`; validate the actual editor/export/host path |
 | Position/size children in a layout | **Layout** (`resize`, optional `measure`) |
 | Transform binding values | **Converter** (`convert`, `reverseConvert`) |
 | Distort or rebuild existing shape path geometry | **Path Effect** (`update(inPath, node)`) |
 | Run logic on state machine listener events | **ListenerAction** (`performAction`) |
+| Draw the change between active children | **Transition** (`draw`, `advance`) |
 | Gate transitions with custom boolean logic | **TransitionCondition** (`evaluate`) |
 | Customize keyframe interpolation/easing in script | **ScriptedInterpolator** (`transform`, `transformValue`) |
 | Share reusable helpers/types | **Util** |
@@ -179,6 +177,13 @@ Notes:
 - [Converter Protocol](/rive/protocols/converter-protocol)
 - [Path Effect Protocol](/rive/protocols/path-effect-protocol)
 - [ListenerAction Protocol](/rive/protocols/listener-action-protocol)
+- [Transition Protocol](/rive/protocols/transition-protocol)
 - [TransitionCondition Protocol](/rive/protocols/transition-condition-protocol)
 - [Util Protocol](/rive/protocols/util-protocol)
 - [Test Protocol](/rive/protocols/test-protocol)
+
+## Visual Transition and backend boundaries
+
+[Transition](/rive/protocols/transition-protocol) is the visual child-compositing protocol, separate from boolean TransitionCondition. It receives temporary TransitionChild handles and a Renderer; see the dedicated callback table and example.
+
+Luau utilities remain authored modules loaded by require. A ScriptModuleAsset holds a separate compiled WASM/AnimaScript payload; its module language/name and backend metadata do not become Luau globals. AnimaScript jobs/workers/shared memory/barriers/audio processing and the optional threaded WebGL2 package require their own backend/host, rather than changing every Luau script type. Optional script networking remains a build- and host-dependent service.

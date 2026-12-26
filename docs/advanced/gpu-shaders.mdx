@@ -29,15 +29,15 @@ Before this section, complete:
 :::
 
 :::caution Early-access surface
-Shader scripting is a preview / rollout-dependent surface. Runtime support, editor asset packaging, and workspace availability can move at different speeds. Treat `context:shader(name)` returning `nil` as a possible asset, packaging, or channel issue until you have verified all three.
+Shader scripting is source/docs-confirmed with host-dependent execution. Current official WGSL docs no longer use a blanket Early Access marker; this does not prove a particular editor/export tier. Runtime support, editor asset packaging, and workspace availability can move at different speeds. Treat `context:shader(name)` returning `nil` as a possible asset, packaging, or channel issue until you have verified all three.
 :::
 
-:::warning Web 2.42.1 activation boundary
+:::warning Web 2.61.0 activation boundary
 Web GPU Canvas playback is experimental and default-off. A JavaScript host
 must import the file with `enableGPUCanvas: true`; this setting is fixed at
 `RiveFile` import and does not add a Luau name. LERP does not claim that RAV
 enables this option. See [GPU Shaders: Enabling GPU Canvas on Web
-2.42.1](/api/gpu-shaders#enabling-gpu-canvas-on-web-2420) for the host-side
+2.61.0](/api/gpu-shaders#enabling-gpu-canvas-on-web-2420) for the host-side
 configuration and validation boundary.
 :::
 
@@ -113,7 +113,7 @@ end
 
 This avoids a common typed Luau failure mode where inline nested arrays are inferred as exact anonymous tables instead of `{ VertexBufferLayout }`, `{ VertexAttribute }`, `{ ColorTarget }`, `{ UBOEntry }`, `{ TextureEntry }`, or `{ SamplerEntry }`.
 
-`UBOEntry.size` is a byte range, not a count of floats or fields. A uniform struct with four `f32` values is usually `16` bytes. A single `mat4x4<f32>` is `64` bytes. Dynamic uniform-buffer records should still be padded to `256`-byte boundaries when used with dynamic offsets.
+`UBOEntry.size` is a byte range, not a count of floats or fields. A uniform struct with four `f32` values is usually `16` bytes. A single `mat4x4<f32>` is `64` bytes. For dynamic offsets, pad each record to the alignment reported by `context:features().minUniformBufferOffsetAlignment`.
 
 ---
 
@@ -863,7 +863,7 @@ Complete the four TODOs and run the script.
 />
 
 <Quiz
-  question="What does the early-access GPU API not provide by itself?"
+  question="What does the GPU API not provide by itself?"
   id="gpu-shaders-q5"
   options={[
     { text: "Uniform buffers" },
@@ -879,3 +879,7 @@ Complete the four TODOs and run the script.
 - Continue to [Best Practices: Performance](/best-practices/performance)
 - Use the full [GPU Shaders API Reference](/api/gpu-shaders)
 - Check version status in [Runtime Compatibility Baseline](/rive/runtime-compatibility)
+
+## Current target availability
+
+The 68fb9d79c264 source adds optional GPUTarget access and stricter render-pass validation. A target is not an offscreen persistent/sampleable GPUCanvas; the presenting host controls whether it exists. See [GPUTarget and host frames](/api/gpu-shaders#gputarget-and-host-frames). Older dated GPU probes on this page remain historical. The current public WGSL creation workflow is docs-confirmed; this candidate does not infer standard editor rollout from the removal of an EA marker.

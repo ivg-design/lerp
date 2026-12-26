@@ -1,7 +1,7 @@
 ---
 sidebar_position: 5
 title: Events
-description: Current Editor event types, ListenerContext payloads, and Node gamepad callbacks
+description: Current event types, ListenerContext payloads, Node gamepad callbacks, and measured Web pointer-button boundaries
 keywords:
   - rive
   - luau
@@ -22,7 +22,7 @@ import Quiz from '@site/src/components/Quiz';
 APIs for pointer interactions and listener-trigger payloads.
 
 :::info Runtime baseline
-This page reflects released Web `2.42.1` -> C++ `runtime-v0.1.384`, with
+This page reflects released Web `2.61.0` -> C++ `68fb9d79c264`, with
 source pins tracked in [Runtime Compatibility Baseline](/rive/runtime-compatibility).
 :::
 
@@ -44,7 +44,7 @@ Pointer interaction event data.
 
 ### `PointerType`
 
-The current Editor reference types `PointerEvent.type` with this string union:
+The previously tested Editor reference types `PointerEvent.type` with this string union:
 
 ```lua
 export type PointerType =
@@ -58,9 +58,7 @@ export type PointerType =
     | "unknown"
 ```
 
-The upstream reference still labels the standalone alias "Coming soon," even
-though the current Editor reference exposes it and uses it for
-`PointerEvent.type`. It is a type alias, not a runtime enum table.
+The current public/editor reference exposes this alias for `PointerEvent.type`. It is a type alias, not a runtime enum table.
 
 ### Constructor
 
@@ -208,6 +206,8 @@ TextInput component metadata parsed from `.riv` files; they are not fields on
 this Luau event payload. The accepted runtime also retains serialized
 `obscured` key `1095`; it is likewise not a Luau event field.
 
+Authored TextInput character, line and select-all settings belong to the component. The [input record](/rive/rive-doc-errata#lerp-gap-039) distinguishes software key delivery from physical IME and focused text-editing tests.
+
 ---
 
 ## FocusEvent
@@ -227,9 +227,7 @@ they do not add fields to `FocusEvent` or change callback signatures.
 
 ## ReportedEvent
 
-`listenerContext:asReportedEvent()` returns `ReportedEvent?`. The current Editor
-reference declares no public fields on this type, so current-facing examples
-must treat it as a presence/kind signal only.
+`listenerContext:asReportedEvent()` returns `ReportedEvent?`. Exact released source and the December reference expose `delaySeconds: number`; guard the optional event before reading it. Historical *Invocation wrapper names remain separate.
 
 ---
 
@@ -301,7 +299,7 @@ only `deviceId: number`.
 
 ### Node Gamepad Callbacks
 
-The current Editor `Node<T>` reference exposes these optional callbacks:
+The previously tested Editor `Node<T>` reference exposes these optional callbacks:
 
 ```lua
 function gamepadConnected(self: MyNode, event: GamepadConnected)
@@ -317,7 +315,7 @@ function gamepadDisconnected(self: MyNode, event: GamepadDisconnected)
 end
 ```
 
-`runtime-v0.1.384` also corrects gamepad focus-device selection. Re-test real
+`68fb9d79c264` also corrects gamepad focus-device selection. Re-test real
 controller navigation and focus destruction/restoration in the selected
 runtime because analyzer acceptance alone does not execute those paths.
 
@@ -326,7 +324,7 @@ runtime because analyzer acceptance alone does not execute those paths.
 ## NoneEvent
 
 Fallback event shape for unknown or unsupported listener event kinds. The
-current Editor reference declares no public fields.
+previously tested Editor reference declares no public fields.
 
 - Check with `listenerContext:isNone()`
 - Access with `listenerContext:asNone()`
@@ -340,7 +338,7 @@ names such as `KeyboardInvocation`, `TextInputInvocation`, `FocusInvocation`,
 `ReportedEventInvocation`, `ViewModelChangeInvocation`, and `NoneInvocation`.
 It also exposes `delaySeconds` on that historical reported-event wrapper. These
 names explain older source and LERP material; they are not the type names in the
-current Editor reference and should not be used for new Editor-authored code.
+previously tested Editor reference and should not be used for new Editor-authored code.
 
 The generic `GamepadInvocation` / `isGamepad()` / `asGamepad()` shape previously
 shown by LERP is not the current reference contract. Current gamepad code must
@@ -383,3 +381,49 @@ See [Data & Input: Trigger](./data-input#inputtrigger) for the `Trigger` type re
 - Continue to [Assets](/api/assets)
 - Verify surface status in [Runtime Compatibility Baseline](/rive/runtime-compatibility)
 - Need a refresher? Review [Quick Reference](/quick-reference)
+
+## Scroll events {#scroll-events}
+
+`ScrollEvent` is delivered to Node `pointerScroll` for a mouse wheel or trackpad. Direct touch remains pointer input. Fields are id, local position, local delta, phase, precise and timeStamp. Delta follows content travel, so content moving up has negative y. `event:hit()` claims the scroll; a claimed precise gesture stays latched until its end. `ScrollEvent.new(id,position,delta,phase?,precise?,timeStamp?)` defaults to update/non-precise.
+
+In both published Web 2.61.0 renderers, public software wheel events reach `pointerScroll` in the signed QA fixture and produce cumulative offsets −120 and −150. This establishes that route in the named hosts, not physical trackpad input, all precise-gesture phases or nested scroll arbitration.
+
+```lua title="runtime-v0653-scroll.luau"
+type ScrollView = { offset: number, context: Context? }
+
+local function init(self: ScrollView, context: Context): boolean
+    self.context = context
+    return true
+end
+
+local function pointerScroll(self: ScrollView, event: ScrollEvent)
+    self.offset += event.delta.y
+    print("Scroll offset", self.offset)
+    event:hit()
+    local context = self.context
+    if context then context:markNeedsUpdate() end
+end
+
+return function(): Node<ScrollView>
+    return { offset = 0, context = nil, init = init, pointerScroll = pointerScroll }
+end
+```
+
+Authored listener button filters, capture phase and values copied from invocations are separate from this payload. They do not create arbitrary Luau fields or JavaScript constructor controls.
+
+:::warning Published Web pointer-button boundary
+The 2.61.0 Web bridge maps DOM buttons to the runtime numbering. The advanced pointer-down and pointer-up methods accept an optional numeric button after the pointer ID. The same secondary-only listener ignored primary clicks and fired `Boom` on a secondary click in both renderers. The [software input check](/rive/rive-doc-errata#lerp-gap-037) establishes one browser route. Use the existing pointer exit callback for cancellation. No Luau `pointerCancel` method follows from the native host changes.
+:::
+
+```lua title="runtime-v0653-reported-event.luau"
+type ReportDelay = { lastDelay: number }
+
+local function performAction(self: ReportDelay, listenerContext: ListenerContext)
+    local event = listenerContext:asReportedEvent()
+    if event then self.lastDelay = event.delaySeconds end
+end
+
+return function(): ListenerAction<ReportDelay>
+    return { lastDelay = 0, performAction = performAction }
+end
+```

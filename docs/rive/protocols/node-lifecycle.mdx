@@ -104,7 +104,7 @@ Pointer event handlers (`pointerDown`, `pointerMove`, etc.) run when the user in
 | **init** | Create paths, paints, listeners, long-lived objects | Once | `constructor()` |
 | **update** | Respond to input changes; rebuild paths or cached values | On input change | `componentDidUpdate()` |
 | **advance** | Update time-based state (movement, physics, timers) | Every playback frame (design mode: settle passes only) | `requestAnimationFrame` logic |
-| **draw** | Record offscreen targets, finish passes, issue <Term>Renderer</Term> commands, and composite images | On canvas repaint | Rive renderer / Early Access GPU |
+| **draw** | Record offscreen targets, finish passes, issue <Term>Renderer</Term> commands, and composite images | On canvas repaint | Rive renderer / host-dependent GPU |
 
 :::tip Performance Rule
 Put expensive work in `update` or `init`, not in `draw` or `advance`. Rebuilding geometry in `advance` (called every frame) wastes resources if inputs haven't changed.
@@ -686,14 +686,14 @@ end
 ```
 
 If these callbacks return `true`, the pinned runtime source stops propagation.
-They are not listed in the August 14 current Editor `Node<T>` reference and were
+They are not listed in the August 14 Editor `Node<T>` reference and were
 not executed in the current MCP probe, so treat them as source/runtime
-compatibility rather than current Editor-reference parity. Inside
-`ListenerContext`, use the current Editor names `KeyboardEvent` and `TextInput`.
+compatibility rather than Editor-reference parity. Inside
+`ListenerContext`, use the recorded Editor names `KeyboardEvent` and `TextInput`.
 
-## Gamepad Events (Current Editor Reference)
+## Gamepad Events (Recorded Editor Reference)
 
-The current Editor `Node<T>` reference exposes three distinct callbacks:
+The previously tested Editor `Node<T>` reference exposes three distinct callbacks:
 
 ```lua
 function gamepadConnected(self: MyNode, event: GamepadConnected)
@@ -714,8 +714,8 @@ dispatch was not executed. ListenerAction scripts use the matching
 `isGamepadConnected` / `isGamepadEvent` / `isGamepadDisconnected` guards and
 `as...` accessors documented in [Events](/api/events#gamepad-events).
 
-:::info Web 2.42.1 focus behavior baseline
-The accepted `runtime-v0.1.384` target fixes gamepad device indexing, keeps the
+:::info Web 2.61.0 focus behavior baseline
+The accepted `68fb9d79c264` target fixes gamepad device indexing, keeps the
 FocusManager on the root artboard, re-homes focus for nested instances, updates
 focus with visibility changes, and clears destroyed focus-tree state. These
 changes require no new callback. Validate controller focus, nested-artboard
@@ -1012,3 +1012,7 @@ Put expensive work in `update`, not in `draw` or `advance`. Understanding the li
 
 - Continue to [Layout Script Protocol](/rive/protocols/layout-protocol)
 - Need a refresher? Review [Quick Reference](/quick-reference)
+
+## Current scroll and listener ownership
+
+At the Web 2.61.0 boundary, wheel/trackpad events dispatch `pointerScroll`, while direct touch remains pointer input. Claims can latch a precise gesture. Property listeners retain their property wrapper; remove listeners explicitly when their subscription ends rather than relying on a wrapper going out of scope. Both callback-only and userdata/callback overloads remain supported. These source-backed contracts are separate from the dated June editor scheduler observations above.

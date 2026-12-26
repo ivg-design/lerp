@@ -133,7 +133,7 @@ end)
 
 ### `test.blob(name)` — Resolve a Blob Fixture
 
-The current editor testing reference exposes `blob` as a function-valued
+The earlier editor testing reference exposes `blob` as a function-valued
 `Tester` property. It returns `nil` when the fixture is missing.
 
 ```lua
@@ -145,7 +145,7 @@ function setup(test: Tester)
 end
 ```
 
-This is current editor/test-host evidence. A successful editor test does not
+This is dated editor/test-host evidence. A successful editor test does not
 prove that an exported runtime uses the same asset name; validate the runtime
 consumer with `context:blob(name)` separately.
 

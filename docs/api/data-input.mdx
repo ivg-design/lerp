@@ -476,7 +476,7 @@ context:globalViewModel(name: string): ViewModel?
 ```
 
 This dispatch path and its missing-name behavior are source-confirmed in the
-exact `runtime-v0.1.384` target. Current public docs and the current editor
+exact `68fb9d79c264` target. Current public docs and the previously checked editor
 reference expose the same method.
 
 #### `context:globalViewModelNames()`
@@ -502,7 +502,7 @@ end
 
 #### `context.log`
 
-The current editor reference exposes a function-valued logging property:
+The previously tested editor reference exposes a function-valued logging property:
 
 ```lua
 log: (message: string) -> ()
@@ -515,8 +515,8 @@ context.log("FileFormat/editor host message")
 ```
 
 :::caution Portability boundary
-The exact C++ Luau Context in `runtime-v0.1.384` has no matching `log` atom or
-dispatch case. Use `print(...)` in portable Web `2.42.1` target scripts, and
+The exact C++ Luau Context in `68fb9d79c264` has no matching `log` atom or
+dispatch case. Use `print(...)` in portable Web `2.61.0` target scripts, and
 use `context.log(...)` only in an editor/host lane where the current reference
 and a focused check establish it.
 :::
@@ -678,8 +678,8 @@ context:markNeedsUpdate()
 Connects editor elements to data and code. Provides access to bound properties by type.
 
 :::warning Runtime baseline note
-At the accepted released compatibility boundary (`@rive-app/canvas@2.42.1`, C++
-`runtime-v0.1.384`), `viewModel.name` remains a documentation/source distinction
+At the accepted released compatibility boundary (`@rive-app/canvas@2.61.0`, C++
+`68fb9d79c264`), `viewModel.name` remains a documentation/source distinction
 that is not a callable Luau field in the checked binding surface.
 Use explicit property lookups (`getNumber`, `getString`, etc.) instead of relying on a `name` field.
 :::
@@ -736,10 +736,10 @@ viewModel:getList(name: string): PropertyList?
 
 #### `viewModel:getImage(name)`
 
-Gets an image property by name.
+The property and its Image value can each be nil. A nil assignment clears the image.
 
 ```lua
-viewModel:getImage(name: string): Property<Image>?
+viewModel:getImage(name: string): PropertyImage?
 ```
 
 #### `viewModel:getFont(name)` and `viewModel:getBlob(name)`
@@ -747,15 +747,12 @@ viewModel:getImage(name: string): Property<Image>?
 Typed asset-valued properties are nullable when the named property is absent:
 
 ```lua
-viewModel:getFont(name: string): Property<Font>?
-viewModel:getBlob(name: string): Property<Blob>?
+viewModel:getFont(name: string): PropertyFont?
+viewModel:getBlob(name: string): PropertyBlob?
 ```
 
-`Property<Font>.value` reads a `Font?` but the Luau setter requires a `Font`;
-host-side null clearing is a native integration operation. The Blob runtime
-setter accepts Blob userdata, a buffer, a string, or `nil`; in the current
-editor type checker, use an explicit `property :: any` cast for the latter
-three forms. Empty payloads remain real zero-byte Blobs. See [Data Values](./data-values#asset-valued-properties).
+`PropertyFont.value` reads a `Font?` but the Luau setter requires a `Font`. Both published Web 2.61.0 renderers reject a nil write in the signed negative QA probe. The canonical analyzer still permits that assignment through the nullable read type; preserve the nullable getter and the [write-side limitation](/rive/rive-doc-errata#lerp-gap-031). Host-side null clearing is a native integration operation. The Blob runtime
+setter accepts Blob userdata, a buffer, a string, or `nil`; the previously tested Beta editor needed an explicit cast for the latter three forms. The updated static definitions accept these writes directly. Empty payloads remain real zero-byte Blobs. See [Data Values](./data-values#asset-valued-properties).
 
 #### `viewModel:getViewModel(name)`
 
@@ -854,3 +851,13 @@ dataContext:viewModel(): ViewModel?
 - Continue to [Events](/api/events)
 - Verify version status in [Runtime Compatibility Baseline](/rive/runtime-compatibility)
 - Need a refresher? Review [Quick Reference](/quick-reference)
+
+## Current optional host services
+
+`context:font(name): Font?` retrieves font assets for [raw text](/api/text). A host can expose an optional [GPU target](/api/gpu-shaders#gputarget-and-host-frames). In the signed 2.61.0 probes both Web renderers returned nil.
+
+The build flag `WITH_RIVE_SCRIPTNET` gates script fetch, Response and `context:decodeFile(buffer)`. In the signed probe Canvas exposed no fetch and rejected the Context method. WebGL2 exposed a function and rejected an empty buffer at the decoder. No request was sent. A registered function does not grant network access.
+
+On WebGL2, `RuntimeLoader.setScriptFetch` and `RuntimeLoader.setCloud` are separate experimental host settings, off by default. Keep both off unless needed. Scope fetch to allowed hosts. Cloud requires a configured namespace and an allowed page origin. `rive/cloud` uses a host-specific transport for latest values. Browser WebRTC and native UDP are implementation choices. See the [Web fetch guide](https://rive.app/docs/runtimes/web/script-fetch) and [service check](/rive/rive-doc-errata#lerp-gap-043).
+
+When available, `context:decodeFile(bytes)` returns a promise for a [RiveFile](/api/assets#image-loading). Only embedded assets can load, and script execution still requires the appropriate signature. File acquisition and network permission are separate checks.

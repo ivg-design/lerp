@@ -5,7 +5,7 @@
   "scripts": {
     "docusaurus": "docusaurus",
     "start": "docusaurus start",
-    "prebuild": "npm run generate:ai-artifacts",
+    "prebuild": "npm run check:content && npm run generate:ai-artifacts",
     "build": "docusaurus build",
     "generate:ai-artifacts": "node scripts/generate-ai-artifacts.mjs",
     "indexnow:ping": "node scripts/indexnow-ping.mjs",
@@ -17,7 +17,9 @@
     "serve": "docusaurus serve",
     "write-translations": "docusaurus write-translations",
     "write-heading-ids": "docusaurus write-heading-ids",
-    "typecheck": "tsc"
+    "typecheck": "tsc",
+    "check:content": "node scripts/check-course-content.mjs",
+    "check:content:update": "node scripts/check-course-content.mjs --write"
   },
   "dependencies": {
     "@docusaurus/core": "3.10.2",

@@ -111,6 +111,11 @@
     <priority>0.8</priority>
   </url>
   <url>
+    <loc>https://forge.mograph.life/apps/lerp/api/text</loc>
+    <changefreq>weekly</changefreq>
+    <priority>0.8</priority>
+  </url>
+  <url>
     <loc>https://forge.mograph.life/apps/lerp/best-practices/architecture</loc>
     <changefreq>weekly</changefreq>
     <priority>0.8</priority>
@@ -281,6 +286,11 @@
     <priority>0.8</priority>
   </url>
   <url>
+    <loc>https://forge.mograph.life/apps/lerp/rive/history/runtime-compatibility-2026-09-14</loc>
+    <changefreq>weekly</changefreq>
+    <priority>0.8</priority>
+  </url>
+  <url>
     <loc>https://forge.mograph.life/apps/lerp/rive/inputs</loc>
     <changefreq>weekly</changefreq>
     <priority>0.8</priority>
@@ -332,6 +342,11 @@
   </url>
   <url>
     <loc>https://forge.mograph.life/apps/lerp/rive/protocols/transition-condition-protocol</loc>
+    <changefreq>weekly</changefreq>
+    <priority>0.8</priority>
+  </url>
+  <url>
+    <loc>https://forge.mograph.life/apps/lerp/rive/protocols/transition-protocol</loc>
     <changefreq>weekly</changefreq>
     <priority>0.8</priority>
   </url>

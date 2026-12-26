@@ -1,7 +1,7 @@
 ---
 sidebar_position: 2
 title: Drawing
-description: Path, Paint, Gradient, and Renderer for custom drawing
+description: Path, Paint, Gradient, Renderer and measured authored-feature backend boundaries
 keywords:
   - rive
   - luau
@@ -17,6 +17,12 @@ import Term from '@site/src/components/Term';
 # Drawing
 
 APIs for vector paths, styling, and rendering commands.
+
+## Authored renderer boundaries {#authored-renderer-boundaries}
+
+An authored LayerMask depends on the renderer. Refreshing a cached mask raster after paint changes cannot establish pixel parity. Validate the actual host with a masked export. See [renderer limits](/rive/rive-doc-errata#lerp-gap-038).
+
+For image and mesh draws, Web 2.61.0 source accepts `"additive"` in the blend-mode argument of `drawImage` and `drawImageMesh`. Supply the desired opacity once. The renderer handles that factor internally. The [instanced method](#instanced-meshes) takes its own per-instance data. Neither the successful mesh fixture nor a Paint readback verifies additive image pixels.
 
 ---
 
@@ -516,3 +522,43 @@ end
 
 - Continue to [Scene](/api/scene)
 - Need a refresher? Review [Quick Reference](/quick-reference)
+
+## Instanced meshes {#instanced-meshes}
+
+`MeshInstances(count?)` holds staged per-instance data. Resize it, then call `set(index,transform,opacity?,additiveness?,uvTranslate?,uvScale?)`; index is zero-based. `renderer:drawImageMeshInstanced(image,sampler,vertices,uvs,triangles,instances)` has exactly those six arguments. It commits staged writes when drawn, always uses srcOver, and takes opacity/UV transforms from each instance. Do not append the non-instanced draw method's blend/opacity parameters.
+
+Scope each modulation between `save` and `restore`. `setColorModulation` replaces the color factor and `modulateColor` multiplies it. On December 26 the signed WebGL2 test matched the green, half-opacity red and restored white pixels. Canvas preserved opacity and restoration, but returned white and gray for the two color operations. See [the measured colors](/rive/rive-doc-errata#lerp-gap-041).
+
+```lua title="runtime-v0653-surface.luau"
+type Surface = { instances: MeshInstances, paint: Paint, target: GPUTarget? }
+
+local function init(self: Surface, context: Context): boolean
+    self.instances:resize(2)
+    self.instances:set(0, Mat2D.identity())
+    self.instances:set(1, Mat2D.withTranslation(Vector.xy(30, 0)), 0.5)
+    self.paint.blendMode = "additive"
+    self.paint.gradientTransform = Mat2D.identity()
+    self.target = context:gpuTarget()
+    return true
+end
+
+local function draw(self: Surface, renderer: Renderer)
+    renderer:save()
+    renderer:modulateColor(Color.rgba(255, 255, 255, 255))
+    renderer:modulateOpacity(0.75)
+    renderer:setColorModulation(Color.rgba(255, 255, 255, 255))
+    renderer:restore()
+    -- target may be nil; a view is read again each frame and may also be nil.
+    local target = self.target
+    if target then
+        local view = target.view
+        if view then print(target.width, target.height, target.sampleCount) end
+    end
+end
+
+return function(): Node<Surface>
+    return { instances = MeshInstances(0), paint = Paint.new(), target = nil, init = init, draw = draw }
+end
+```
+
+The sample constructs instances and checks optional target access. It does not draw an image mesh without image/buffer assets. A separate signed QA fixture in both published Web 2.61.0 renderers executes `drawImageMeshInstanced` and matches a textured triangle plus a translated half-opacity instance. That focused output does not establish every UV/additiveness combination or a GPU target render pass. `gpuTarget` returns nil in both measured Web hosts.

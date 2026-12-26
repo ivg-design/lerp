@@ -3440,18 +3440,18 @@
     },
     {
       "id": "rive-env-2",
-      "title": "Understanding the Sandbox",
+      "title": "Using Vector Constructors",
       "difficulty": 1,
       "chapter": "rive",
       "topic": "environment",
-      "expectedAnswer": "ANSWER: 4",
-      "docPath": "/rive/environment#sandbox-limitations",
+      "expectedAnswer": "ANSWER: 100",
+      "docPath": "/rive/environment#exercise-2-using-vector-constructors",
       "hints": [
-        "Use ~= nil to check if an API exists",
-        "Increment the counter when each API exists",
-        "All 4 core APIs (Vector, Path, Paint, Color) are available in Rive"
+        "Construct start with Vector.xy(100, 50).",
+        "Construct finish with Vector.xy(100, 150).",
+        "Use Vector.length(finish - start) to calculate the distance."
       ],
-      "explanation": "Rive provides Vector, Path, Paint, and Color as global APIs. These are the building blocks for all procedural graphics. Understanding what's available helps you design scripts correctly.",
+      "explanation": "The two points share an x coordinate and differ by 100 along y, so the vector distance is 100.",
       "reviewLinks": [
         {
           "label": "Rive Environment",
@@ -3459,10 +3459,10 @@
         }
       ],
       "tags": [
-        "sandbox",
-        "apis",
-        "availability",
-        "globals"
+        "vectors",
+        "constructors",
+        "distance",
+        "core-types"
       ]
     },
     {
@@ -5198,6 +5198,294 @@
         "post-processing",
         "render-to-texture",
         "glass"
+      ]
+    },
+    {
+      "id": "rive-converter-1",
+      "title": "Exercise 1: Percentage Converter",
+      "chapter": "rive",
+      "topic": "converter-protocol",
+      "docPath": "/rive/protocols/converter-protocol",
+      "expectedAnswer": "ANSWER: convert=75",
+      "difficulty": 1,
+      "hints": [
+        "Follow the exercise instructions and print the exact ANSWER line."
+      ],
+      "reviewLinks": [
+        {
+          "label": "Review this lesson",
+          "href": "/rive/protocols/converter-protocol"
+        }
+      ]
+    },
+    {
+      "id": "rive-converter-2",
+      "title": "Exercise 2: Temperature Converter",
+      "chapter": "rive",
+      "topic": "converter-protocol",
+      "docPath": "/rive/protocols/converter-protocol",
+      "expectedAnswer": "ANSWER: celsius=25,fahrenheit=77",
+      "difficulty": 1,
+      "hints": [
+        "Follow the exercise instructions and print the exact ANSWER line."
+      ],
+      "reviewLinks": [
+        {
+          "label": "Review this lesson",
+          "href": "/rive/protocols/converter-protocol"
+        }
+      ]
+    },
+    {
+      "id": "rive-converter-3",
+      "title": "Exercise 3: String Formatter",
+      "chapter": "rive",
+      "topic": "converter-protocol",
+      "docPath": "/rive/protocols/converter-protocol",
+      "expectedAnswer": "ANSWER: formatted=$42",
+      "difficulty": 1,
+      "hints": [
+        "Follow the exercise instructions and print the exact ANSWER line."
+      ],
+      "reviewLinks": [
+        {
+          "label": "Review this lesson",
+          "href": "/rive/protocols/converter-protocol"
+        }
+      ]
+    },
+    {
+      "id": "rive-layout-1",
+      "title": "Exercise 1: Simple Horizontal Layout",
+      "chapter": "rive",
+      "topic": "layout-protocol",
+      "docPath": "/rive/protocols/layout-protocol",
+      "expectedAnswer": "ANSWER: count=4,width=500,spacing=100",
+      "difficulty": 1,
+      "hints": [
+        "Follow the exercise instructions and print the exact ANSWER line."
+      ],
+      "reviewLinks": [
+        {
+          "label": "Review this lesson",
+          "href": "/rive/protocols/layout-protocol"
+        }
+      ]
+    },
+    {
+      "id": "rive-layout-2",
+      "title": "Exercise 2: Grid Layout Calculation",
+      "chapter": "rive",
+      "topic": "layout-protocol",
+      "docPath": "/rive/protocols/layout-protocol",
+      "expectedAnswer": "ANSWER: cols=4,rows=3",
+      "difficulty": 1,
+      "hints": [
+        "Follow the exercise instructions and print the exact ANSWER line."
+      ],
+      "reviewLinks": [
+        {
+          "label": "Review this lesson",
+          "href": "/rive/protocols/layout-protocol"
+        }
+      ]
+    },
+    {
+      "id": "rive-layout-3",
+      "title": "Exercise 3: Measure for Hug Layout",
+      "chapter": "rive",
+      "topic": "layout-protocol",
+      "docPath": "/rive/protocols/layout-protocol",
+      "expectedAnswer": "ANSWER: w=320,h=90",
+      "difficulty": 1,
+      "hints": [
+        "Follow the exercise instructions and print the exact ANSWER line."
+      ],
+      "reviewLinks": [
+        {
+          "label": "Review this lesson",
+          "href": "/rive/protocols/layout-protocol"
+        }
+      ]
+    },
+    {
+      "id": "rive-listener-action-1",
+      "title": "Exercise 1: Click Counter Action",
+      "chapter": "rive",
+      "topic": "listener-action-protocol",
+      "docPath": "/rive/protocols/listener-action-protocol",
+      "expectedAnswer": "ANSWER: kind=pointer,count=3",
+      "difficulty": 1,
+      "hints": [
+        "Follow the exercise instructions and print the exact ANSWER line."
+      ],
+      "reviewLinks": [
+        {
+          "label": "Review this lesson",
+          "href": "/rive/protocols/listener-action-protocol"
+        }
+      ]
+    },
+    {
+      "id": "rive-pathfx-1",
+      "title": "Exercise 1: Pass-Through Effect",
+      "chapter": "rive",
+      "topic": "path-effect-protocol",
+      "docPath": "/rive/protocols/path-effect-protocol",
+      "expectedAnswer": "ANSWER: commands=",
+      "difficulty": 1,
+      "hints": [
+        "Follow the exercise instructions and print the exact ANSWER line."
+      ],
+      "reviewLinks": [
+        {
+          "label": "Review this lesson",
+          "href": "/rive/protocols/path-effect-protocol"
+        }
+      ]
+    },
+    {
+      "id": "rive-pathfx-2",
+      "title": "Exercise 2: Vertical Offset Effect",
+      "chapter": "rive",
+      "topic": "path-effect-protocol",
+      "docPath": "/rive/protocols/path-effect-protocol",
+      "expectedAnswer": "ANSWER: offset=20",
+      "difficulty": 1,
+      "hints": [
+        "Follow the exercise instructions and print the exact ANSWER line."
+      ],
+      "reviewLinks": [
+        {
+          "label": "Review this lesson",
+          "href": "/rive/protocols/path-effect-protocol"
+        }
+      ]
+    },
+    {
+      "id": "rive-pathfx-3",
+      "title": "Exercise 3: Wave Distortion",
+      "chapter": "rive",
+      "topic": "path-effect-protocol",
+      "docPath": "/rive/protocols/path-effect-protocol",
+      "expectedAnswer": "ANSWER: time=",
+      "difficulty": 1,
+      "hints": [
+        "Follow the exercise instructions and print the exact ANSWER line."
+      ],
+      "reviewLinks": [
+        {
+          "label": "Review this lesson",
+          "href": "/rive/protocols/path-effect-protocol"
+        }
+      ]
+    },
+    {
+      "id": "rive-scripted-interpolator-1",
+      "title": "Exercise 1: Build a Quadratic Ease-In Mapper",
+      "chapter": "rive",
+      "topic": "scripted-interpolator-protocol",
+      "docPath": "/rive/protocols/scripted-interpolator-protocol",
+      "expectedAnswer": "ANSWER: 15.0",
+      "difficulty": 1,
+      "hints": [
+        "Follow the exercise instructions and print the exact ANSWER line."
+      ],
+      "reviewLinks": [
+        {
+          "label": "Review this lesson",
+          "href": "/rive/protocols/scripted-interpolator-protocol"
+        }
+      ]
+    },
+    {
+      "id": "rive-test-1",
+      "title": "Exercise 1: Basic Test Case",
+      "chapter": "rive",
+      "topic": "test-protocol",
+      "docPath": "/rive/protocols/test-protocol",
+      "expectedAnswer": "ANSWER: result=0",
+      "difficulty": 1,
+      "hints": [
+        "Follow the exercise instructions and print the exact ANSWER line."
+      ],
+      "reviewLinks": [
+        {
+          "label": "Review this lesson",
+          "href": "/rive/protocols/test-protocol"
+        }
+      ]
+    },
+    {
+      "id": "rive-test-2",
+      "title": "Exercise 2: Test Groups",
+      "chapter": "rive",
+      "topic": "test-protocol",
+      "docPath": "/rive/protocols/test-protocol",
+      "expectedAnswer": "ANSWER: group=clamp function,cases=3",
+      "difficulty": 1,
+      "hints": [
+        "Follow the exercise instructions and print the exact ANSWER line."
+      ],
+      "reviewLinks": [
+        {
+          "label": "Review this lesson",
+          "href": "/rive/protocols/test-protocol"
+        }
+      ]
+    },
+    {
+      "id": "rive-test-3",
+      "title": "Exercise 3: Using .never for Negation",
+      "chapter": "rive",
+      "topic": "test-protocol",
+      "docPath": "/rive/protocols/test-protocol",
+      "expectedAnswer": "ANSWER: result=0,notNegative=true",
+      "difficulty": 1,
+      "hints": [
+        "Follow the exercise instructions and print the exact ANSWER line."
+      ],
+      "reviewLinks": [
+        {
+          "label": "Review this lesson",
+          "href": "/rive/protocols/test-protocol"
+        }
+      ]
+    },
+    {
+      "id": "rive-transition-condition-1",
+      "title": "Exercise 1: Score Gate Condition",
+      "chapter": "rive",
+      "topic": "transition-condition-protocol",
+      "docPath": "/rive/protocols/transition-condition-protocol",
+      "expectedAnswer": "ANSWER: gate-open",
+      "difficulty": 1,
+      "hints": [
+        "Follow the exercise instructions and print the exact ANSWER line."
+      ],
+      "reviewLinks": [
+        {
+          "label": "Review this lesson",
+          "href": "/rive/protocols/transition-condition-protocol"
+        }
+      ]
+    },
+    {
+      "id": "rive-transition-visual-1",
+      "title": "Exercise: optional-child safety",
+      "chapter": "rive",
+      "topic": "transition-protocol",
+      "docPath": "/rive/protocols/transition-protocol",
+      "expectedAnswer": "ANSWER: from",
+      "difficulty": 1,
+      "hints": [
+        "Follow the exercise instructions and print the exact ANSWER line."
+      ],
+      "reviewLinks": [
+        {
+          "label": "Review this lesson",
+          "href": "/rive/protocols/transition-protocol"
+        }
       ]
     }
   ],

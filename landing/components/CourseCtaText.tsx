@@ -1,6 +1,6 @@
 "use client";
 
-import { useEffect, useState } from "react";
+import { useSyncExternalStore } from "react";
 
 /**
  * Checks if the user has existing course progress in localStorage.
@@ -24,14 +24,17 @@ function hasProgress(): boolean {
   return false;
 }
 
+function subscribeProgress(onChange: () => void) {
+  window.addEventListener("storage", onChange);
+  window.addEventListener("focus", onChange);
+  return () => {
+    window.removeEventListener("storage", onChange);
+    window.removeEventListener("focus", onChange);
+  };
+}
+
 export function useHasCourseProgress() {
-  const [hasStarted, setHasStarted] = useState(false);
-
-  useEffect(() => {
-    setHasStarted(hasProgress());
-  }, []);
-
-  return hasStarted;
+  return useSyncExternalStore(subscribeProgress, hasProgress, () => false);
 }
 
 export default function CourseCtaText({

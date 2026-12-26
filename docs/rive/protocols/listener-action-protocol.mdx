@@ -24,16 +24,16 @@ import Term from '@site/src/components/Term';
 ListenerAction scripts run custom code when a <Term>State Machine</Term> listener event fires. Unlike [Listeners](./listener-protocol) (which are function signatures for `addListener()`), ListenerAction is a **script type** that you attach to state machine listener events.
 
 :::info Runtime baseline
-This page is aligned to the September 14, 2026 baseline:
-`@rive-app/canvas@2.42.1` backed by C++ `runtime-v0.1.384`, with source pins
+This page is aligned to the December 26, 2026 baseline:
+`@rive-app/canvas@2.61.0` backed by C++ `68fb9d79c264`, with source pins
 tracked in [Runtime Compatibility Baseline](/rive/runtime-compatibility).
 :::
 
-:::note Current Editor type surface
+:::note Recorded Editor type surface
 The current Rive Editor analyzer accepts `KeyboardEvent`, `TextInput`,
 `FocusEvent`, `ReportedEvent`, `ViewModelChange`, `NoneEvent`, and the three
 gamepad payload types below. Older `*Invocation` names remain relevant when
-reading pinned runtime source, but are not the current Editor reference names.
+reading pinned runtime source, but are not the previously tested Editor reference names.
 :::
 
 **When to use ListenerAction scripts:**
@@ -93,8 +93,8 @@ end
 | `isKeyboardEvent()` | `asKeyboardEvent(): KeyboardEvent?` | `key`, `shift`, `control`, `alt`, `meta`, `phase: KeyPhase` |
 | `isTextInput()` | `asTextInput(): TextInput?` | `text` |
 | `isFocus()` | `asFocus(): FocusEvent?` | `isFocus` |
-| `isReportedEvent()` | `asReportedEvent(): ReportedEvent?` | Presence/kind only in the current Editor reference |
-| `isViewModelChange()` | `asViewModelChange(): ViewModelChange?` | Presence/kind only in the current Editor reference |
+| `isReportedEvent()` | `asReportedEvent(): ReportedEvent?` | `delaySeconds: number` (current source/reference-confirmed) |
+| `isViewModelChange()` | `asViewModelChange(): ViewModelChange?` | Presence/kind only in the previously tested Editor reference |
 | `isGamepadConnected()` | `asGamepadConnected(): GamepadConnected?` | Full connected-device state |
 | `isGamepadEvent()` | `asGamepadEvent(): GamepadEvent?` | Change metadata plus full device state |
 | `isGamepadDisconnected()` | `asGamepadDisconnected(): GamepadDisconnected?` | `deviceId` |
@@ -255,3 +255,9 @@ end
 - Continue to [TransitionCondition Protocol](/rive/protocols/transition-condition-protocol)
 - Verify surface status in [Runtime Compatibility Baseline](/rive/runtime-compatibility)
 - Need a refresher? Review [Quick Reference](/quick-reference)
+
+## Authored invocation-value and capture settings
+
+The 68fb9d79c264 runtime can copy selected listener invocation values into ViewModel properties and supports pointer-button filters and capture-phase listeners. These are source-confirmed authored settings, distinct from ListenerContext event wrappers. Check the previously checked editor/export UI before providing exact setup/menu instructions. Do not invent Lua inputValue fields from serialized property keys.
+
+A browser test of a secondary-only listener ignored the primary press and reported `Boom` for the secondary press in both Canvas and WebGL2. Pointer coordinates and keyboard state reached the bound ViewModel. Capture order and physical input need separate checks. See [the button probe](/rive/rive-doc-errata#lerp-gap-037).

@@ -42,63 +42,11 @@ LERP teaches practical Luau for Rive creators through short lessons, buildable e
 
 ## Runtime Compatibility Baseline
 
-LERP now tracks a pinned runtime audit baseline so you can verify exactly which APIs were confirmed at review time.
+Course **1.5.0** covers Web **2.61.0**, untagged C++ `68fb9d79c264` and file format **7.6**. The December 26, 2026 review also tested the landing page with React Canvas **4.45.0** and Canvas **2.61.0**.
 
-- Direct Web runtime line: Canvas, Canvas Lite, WebGL2, and Canvas Advanced
-  `2.42.1`, backed by C++ `runtime-v0.1.384`
-- Bundled landing integration: `@rive-app/react-canvas@4.34.0`, resolving
-  Canvas `2.42.0` — one wrapper patch behind the direct target above.
-  `blocked-pending-live-test`: no browser-automation tool was available in
-  this audit to load the built landing and confirm the hero `.riv` still
-  mounts after a bump, so the dependency was left unchanged. See
-  [Runtime Compatibility Baseline](/rive/runtime-compatibility#landing-integration-lag).
-- Released C++ runtime commit: `45d4d01dfd1fe70d3f9e73764538c16f63a04d07`
-- Released Web package gitHead: `e0bfcec3ccd0f1dee01686776da68f439a95cbfa`
-- Released tag differs from canary: `runtime-v0.1.399` is later-source
-  evidence only and is not taught as released
-- Shader/GPU rollout tier: Early Access editor workflow plus Web `2.42.1`'s
-  experimental, default-off `enableGPUCanvas` host option (unchanged from
-  `2.42.0`; the two Web releases share a byte-identical public `.d.ts`)
-- Baseline revalidated: September 14, 2026
-- Released coverage: global ViewModels, optional three-argument Layout resize
-  with scale redispatch and old-callback compatibility, retired `drawCanvas`,
-  pre-7.3 text compatibility, WASM/module/workspace host changes, root-owned
-  focus, nested-artboard origin/layout behavior, and Web `2.42.1`'s preferred
-  singular `stateMachine` selection. Web GPU Canvas remains an explicit host
-  opt-in and does not change the runtime `384` Luau surface
-- New in this audit (`runtime-v0.1.344` -> `runtime-v0.1.384`, all
-  runtime/source-confirmed, none add or change a Luau call): the
-  `NestedArtboardLeaf.fitToLayoutParent`, `TextInput.selectAllOnFocus`, and
-  `Text.fitFontSizeResizesBox` editor-authored serialized toggles; a
-  file-format `7.4` minor-version gate for the `fitFontSizeResizesBox`
-  behavior; a manifest-driven watermark pre-roll that auto-attaches to
-  top-level artboard instances; and correctness fixes for ViewModel
-  instance-value list binding and interrupted layout transitions. None of
-  these are editor-validated this run — see
-  [Runtime Compatibility Baseline](/rive/runtime-compatibility)
-- Current editor coverage: `FileFormat`/`TextFileFormat`, their document/view/
-  EditorContext callbacks, `Context.log`, and `Tester.blob`, with host/runtime
-  boundaries called out
-- Full matrix: [Runtime Compatibility Baseline](/rive/runtime-compatibility);
-  validation details: [Rive Script Errata](/rive/rive-doc-errata)
+Start with [drawing passes](/api/scene#drawing-passes), [node references](/api/hierarchy#node-references), [Transition](/rive/protocols/transition-protocol), [text](/api/text) or [image loading](/api/assets#image-loading). The [host checks](/rive/runtime-compatibility) show where Canvas and WebGL2 differ. The later C++ tag `runtime-v0.1.1055` stays outside this baseline.
 
-Runtime source, public docs, and editor rollout remain separate. Runtime `384`,
-the current editor/LSP declaration, and focused runtime tests agree on
-`resize(self, size, displayScale)`. The callback is optional, scale changes are
-redispatched after a valid size, and old two-parameter callbacks keep working.
-`Context.log` remains current editor surface without a matching target C++
-Luau dispatch. The `runtime-v0.1.344` through `runtime-v0.1.384` range also
-contains three new editor-authored serialized toggles, a manifest watermark
-pre-roll, a data-binding/layout-transition correctness pair, and WASM-host,
-renderer, and scripting-VM-internal work (Luau debugger hooks, nested
-canvas/GPU render-pass lifetime); none of it changes a released Luau callable
-signature.
-
-Web `2.42.1` exposes `enableGPUCanvas` as an experimental JavaScript import
-option that defaults to `false`. The choice is fixed when a `RiveFile` is
-imported, and it is separate from Luau authoring and LSP declarations. LERP
-does not infer RAV support from the Web package; each host needs its own
-exported-file validation.
+See the [full row-by-row matrix](/rive/runtime-compatibility) and [dated errata and validation limits](/rive/rive-doc-errata). Shader docs now describe normal creation; editor rollout and individual GPU host support still need observed evidence.
 
 ## What You'll Learn
 
@@ -109,7 +57,7 @@ This course takes you from absolute beginner to confident Rive scripter:
 - ✅ **Object-oriented patterns** - Metatables, classes, inheritance
 - ✅ **Rive integration** - Protocols, inputs, lifecycle
 - ✅ **Drawing API** - <Term>Path</Term>, <Term>Paint</Term>, <Term>Renderer</Term>
-- ✅ **GPU shaders** - Early-access shader assets, GPUCanvas passes, and 3D-style rendering
+- ✅ **GPU shaders** - Host-dependent shader assets, GPUCanvas passes, and 3D-style rendering
 - ✅ **Advanced techniques** - Events, instantiation, optimization
 
 ## How This Course Works
@@ -134,15 +82,15 @@ Each section includes:
 - Click **linked terms** to see definitions
 - Use the **search** (Ctrl/Cmd + K) to find anything
 
-## Course at a Glance (Updated September 4, 2026)
+## Course at a Glance (Updated December 26, 2026)
 
 | Signal | Value | Why it matters |
 | --- | ---: | --- |
-| Total docs pages | 91 | Broad coverage across beginner-to-advanced topics |
-| Interactive quizzes | 203 | Frequent knowledge checks improve retention |
-| Exercise sections | 222 | Hands-on practice per concept cluster |
-| Rive protocol lessons | 11 | Explicit lifecycle and protocol implementation training |
-| API reference pages | 14 | Fast lookup including editor FileFormat protocols |
+| Total docs pages | 93 | Broad coverage across beginner-to-advanced topics |
+| Interactive quizzes | 204 | Frequent knowledge checks improve retention |
+| Exercise sections | 210 | Exercises with an answer checker; guided prompts are additional |
+| Rive protocol lessons | 12 | Explicit lifecycle and protocol implementation training |
+| API reference pages | 15 | Fast lookup including editor FileFormat protocols |
 
 ## Core References
 

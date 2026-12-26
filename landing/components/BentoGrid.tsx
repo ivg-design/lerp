@@ -73,6 +73,7 @@ const LESSON_PATHS: Record<string, string[]> = {
     "rive/protocols/path-effect-protocol",
     "rive/protocols/listener-action-protocol",
     "rive/protocols/transition-condition-protocol",
+    "rive/protocols/transition-protocol",
     "rive/protocols/scripted-interpolator-protocol",
     "rive/protocols/util-protocol",
     "rive/protocols/test-protocol"
@@ -134,11 +135,11 @@ const CARDS: CardData[][] = [
       lessons: ["Prototype-Based Programming", "Metatables", "Index Metamethod", "Classes", "Self and Methods", "Inheritance", "Encapsulation", "Patterns"],
     },
     {
-      id: "rive-int", tag: "05 · 15 lessons", tagColor: "purple",
+      id: "rive-int", tag: "05 · 16 lessons", tagColor: "purple",
       title: "Rive Integration",
       desc: "Rive protocol lessons for Node, Layout, Converter, Path Effect, ListenerAction, ScriptedInterpolator, and more.",
       bg: "bento-rive-int",
-      lessons: ["Environment", "Script Types", "Script Capability Matrix", "Inputs", "AI Agent", "Node Protocol", "Node Lifecycle", "Layout Protocol", "Converter Protocol", "Path Effect Protocol", "Listener Action Protocol", "Transition Condition Protocol", "ScriptedInterpolator Protocol", "Util Protocol", "Test Protocol"],
+      lessons: ["Environment", "Script Types", "Script Capability Matrix", "Inputs", "AI Agent", "Node Protocol", "Node Lifecycle", "Layout Protocol", "Converter Protocol", "Path Effect Protocol", "Listener Action Protocol", "Transition Condition Protocol", "Transition Protocol", "ScriptedInterpolator Protocol", "Util Protocol", "Test Protocol"],
     },
   ],
   [
@@ -161,7 +162,7 @@ const CARDS: CardData[][] = [
       title: "Keystone\nProjects",
       desc: "Interactive builds plus guided shader labs for GPUCanvas, textures, post-processing, and 3D-style rendering.",
       bg: "bento-projects", dark: true,
-      lessons: ["Interactive Button — pointer input + ViewModel triggers", "Data Visualization — bar chart driven by ViewModel data", "Catch the Stars — mini-game with clicking, scoring, physics", "GPU Shader Labs — early-access shader and post-processing exercises"],
+      lessons: ["Interactive Button — pointer input + ViewModel triggers", "Data Visualization — bar chart driven by ViewModel data", "Catch the Stars — mini-game with clicking, scoring, physics", "GPU Shader Labs — host-dependent shader and post-processing exercises"],
     },
   ],
 ];

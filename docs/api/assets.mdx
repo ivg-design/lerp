@@ -1,7 +1,7 @@
 ---
 sidebar_position: 6
 title: Assets
-description: Image, Blob, AudioSource, AudioSound, sampling, and Early Access GPU texture-view boundaries
+description: Image, Font, Blob, AudioSource, AudioSound, sampling, and host-dependent GPU texture-view boundaries
 keywords:
   - rive
   - luau
@@ -75,7 +75,7 @@ local view = texture:view()
 print(view.format) -- Live failure: attempt to index userdata with 'format'
 ```
 
-Treat this as source-only Early Access material, not a working Editor property.
+Treat this as source-confirmed, host-dependent material, not a working Editor property.
 The same live build executed GPU constructors and ranged `GPUBuffer` writes
 despite reporting the GPU constructor globals as unknown in the analyzer; that
 analyzer/runtime mismatch does not make `format` usable.
@@ -142,7 +142,7 @@ Defines how texture coordinates outside the [0, 1] range are handled.
 
 Binary data can arrive either as an asset lookup or as a data-bound property.
 These are separate APIs: `context:blob(name)` resolves a packaged asset, while
-`viewModel:getBlob(name)` returns a mutable `Property<Blob>`.
+`viewModel:getBlob(name)` returns a mutable `PropertyBlob`.
 
 Editable documents claimed by a `TextFileFormat` also export as ordinary Blob
 assets. The editor-side document callbacks use `FormatDocument`; the runtime
@@ -156,18 +156,44 @@ consumer uses `context:blob(name)`. See [File Formats](./file-formats).
 | `size` | number | Data size in bytes (read-only) |
 | `data` | buffer? | Raw binary data; `nil` for a zero-byte Blob (read-only) |
 
-**See Also:** [Context](./data-input#context), [Property&lt;Blob&gt;](./data-values#propertyblob)
+**See Also:** [Context](./data-input#context), [PropertyBlob](./data-values#propertyblob)
 
-An empty string or empty buffer assigned to a `Property<Blob>` creates a real
+An empty string or empty buffer assigned to a `PropertyBlob` creates a real
 zero-byte Blob. Assigning `nil` clears the property. Repeated reads of an
 unchanged asset-valued property preserve wrapper identity; a replacement
 invalidates the cached wrapper.
 
-`runtime-v0.1.384` exposes no Blob string-conversion method. Guard `data` and
+`68fb9d79c264` exposes no Blob string-conversion method. Guard `data` and
 use `buffer.tostring(blob.data)` when the bytes represent text; for an empty
 Blob, `size == 0` and `data == nil`.
 
 ---
+
+## Image and file handles {#image-loading}
+
+Use `context:loadImage(bytes)` for encoded bytes and `context:decodeImage(bytes)` for a decoded pixel payload. The first returns a promise of an Image. Empty input raises an error. In a deferred decoder, a resolved image can still have zero dimensions while loading. Invalid data can stay blank. For raw premultiplied RGBA8, `Image.fromPixels(width, height, buffer)` requires positive integral dimensions and four bytes per pixel. Check the optional result. Assigning nil to an image property clears its value.
+
+The two helpers below have independent inputs. The second accepts a file already decoded by a host with [file decoding enabled](/api/data-input#current-optional-host-services). `file.artboardNames` follows file order. `file:artboard(name)` creates an instance, while `file:bindableArtboard(name)` returns a handle for an artboard property. Both can return nil. For a handle from the current file, use `context:bindableArtboard(name)`.
+
+```lua title="web-261-assets.luau"
+--!strict
+local function redPixel(): Image?
+    local pixel = buffer.create(4)
+    buffer.writeu8(pixel, 0, 255)
+    buffer.writeu8(pixel, 3, 255)
+    return Image.fromPixels(1, 1, pixel)
+end
+
+local function firstScene(file: RiveFile): Artboard<ViewModel?>?
+    local first = file.artboardNames[1]
+    if not first then return nil end
+    return file:artboard(first)
+end
+
+return { redPixel = redPixel, firstScene = firstScene }
+```
+
+These are source and reference checks. The signed browser probe tested decoder presence with an empty buffer only. See the [Image](https://rive.app/docs/scripting/api-reference/image/image) and [RiveFile](https://rive.app/docs/scripting/api-reference/interfaces/rive-file) references.
 
 ## DecodedImage
 
@@ -268,7 +294,7 @@ Starts or restarts playback for this sound instance.
 sound:play()
 ```
 
-The current Editor reference and analyzer accept these three transport
+The previously tested Editor reference and analyzer accept these three transport
 methods. The August 14 probe did not execute the calls, so this is static
 Editor evidence rather than runtime playback evidence.
 
@@ -319,3 +345,7 @@ sound:timeFrame(): number
 - Continue to [Path Effects](/api/path-effects)
 - Verify version status in [Runtime Compatibility Baseline](/rive/runtime-compatibility)
 - Need a refresher? Review [Quick Reference](/quick-reference)
+
+## Font assets
+
+Font is no longer a method-free placeholder. `context:font(name)` and ViewModel font properties return font handles with metrics, options and glyph APIs. Guard optional handles and nullable property values; setters have a narrower runtime contract than current static read typing. See [Text and Font](/api/text) for the raw shaping surface and nil-write limitation.

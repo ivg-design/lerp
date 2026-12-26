@@ -4,7 +4,8 @@
 > Language: English
 > License: MIT (100% free, no paywalls)
 > Author: Ilya Gusinski, IVG Design
-> Last updated: 2026-03-11
+> Last updated: 2026-12-26
+> LERP 1.5.0 covers Web 2.61.0. The landing uses React Canvas 4.45.0 and Canvas 2.61.0.
 
 ## What is LERP?
 
@@ -14,11 +15,11 @@ LERP stands for **L**uau **E**ducation for **R**ive **P**rofessionals.
 
 ## Key Facts
 
-- 90 docs and reference pages across 8 structured parts
-- 222 hands-on coding exercises (validated in real-time inside Rive)
-- 203 interactive quizzes (multiple-choice and code output)
-- 10 dedicated Rive protocol deep-dives
-- 11 API reference pages
+- 93 docs and reference pages across 8 structured parts
+- 210 answer-checker exercises
+- 204 interactive quizzes (multiple-choice and code output)
+- 12 Rive protocol lessons
+- 15 API reference pages
 - 4 guided project paths (interactive button, data-driven chart, mini-game, GPU shader labs)
 - Estimated completion: 6–8 weeks at 1–2 lessons per day
 - No account required — progress stored in localStorage only
@@ -51,8 +52,8 @@ URL: https://forge.mograph.life/apps/lerp/types/intro
 Prototype-Based OOP, Metatables, __index, Classes, Self and Methods, Inheritance, Encapsulation, Patterns.
 URL: https://forge.mograph.life/apps/lerp/oop/prototype-based
 
-### Part 5: Rive Integration (15 lessons)
-Scripting Environment, Script Types, Capability Matrix, Inputs, AI Agent. Protocol lessons cover Node, Node Lifecycle, Layout, Converter, Path Effect, Listener Action, Listener, Transition Condition, ScriptedInterpolator, Util, and Test.
+### Part 5: Rive Integration (16 lessons)
+Scripting Environment, Script Types, Capability Matrix, Inputs, AI Agent. Protocol lessons cover Node, Node Lifecycle, Layout, Converter, Path Effect, Listener Action, visual Transition, Transition Condition, ScriptedInterpolator, Util, and Test.
 URL: https://forge.mograph.life/apps/lerp/rive/environment
 
 ### Part 6: Advanced Rive Scripting (8 lessons)
@@ -96,7 +97,7 @@ Q: How is progress tracked?
 A: Course progress uses localStorage only, with no account or server-side learner profile. Selected website actions are counted separately in aggregate; see https://forge.mograph.life/measurement/.
 
 Q: Does LERP cover runtime integration (iOS, Android, Web)?
-A: LERP focuses on scripting inside the Rive Editor. Runtime integration is in Rive's official docs. Scripts from LERP work identically in any runtime.
+A: LERP focuses on scripting inside the Rive Editor. Runtime integration is in Rive's official docs. Check renderer behavior, script availability and editor limits at https://forge.mograph.life/apps/lerp/rive/runtime-compatibility.
 
 Q: What's the difference between scripts and state machines?
 A: State machines handle visual transitions and blend trees. Scripts add procedural logic, data binding, physics, and custom drawing. LERP teaches both together.

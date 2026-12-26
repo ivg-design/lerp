@@ -22,12 +22,12 @@ See [Script Capability Matrix](/rive/script-capability-matrix) for a comprehensi
 
 :::info Need version-locked API status?
 See [Runtime Compatibility Baseline](/rive/runtime-compatibility) for direct
-Web `2.42.1` -> C++ `runtime-v0.1.384`, the separate landing wrapper lane, and
+Web `2.61.0` -> C++ `68fb9d79c264`, the separate landing wrapper lane, and
 editor/GPU tiers.
 :::
 
 :::caution GPU Canvas on Web
-Web `2.42.1` requires the experimental host option
+Web `2.61.0` requires the experimental host option
 `enableGPUCanvas: true` when importing GPU Canvas content. It defaults to
 `false`, is fixed at `RiveFile` import, and is not a Luau global. LERP does not
 claim that RAV enables it; validate the exported file in each host.
@@ -170,7 +170,7 @@ end
 
 Unknown or non-global names return `nil`. `Context.log` is a current editor
 function property called as `context.log("message")`, but it is absent from the
-exact target's C++ Luau Context; use `print(...)` for Web `2.42.1` portability.
+exact target's C++ Luau Context; use `print(...)` for Web `2.61.0` portability.
 
 ### PropertyList Patterns
 ```lua
@@ -208,7 +208,7 @@ function performAction(self: MyAction, listenerContext: ListenerContext)
 end
 ```
 
-Current Editor event names are `KeyboardEvent`, `TextInput`, `FocusEvent`,
+Recorded Editor event names are `KeyboardEvent`, `TextInput`, `FocusEvent`,
 `ReportedEvent`, `ViewModelChange`, `NoneEvent`, `GamepadConnected`,
 `GamepadEvent`, and `GamepadDisconnected`. Older `*Invocation` names belong to
 pinned runtime-source compatibility, not new Editor-authored examples.
@@ -350,3 +350,7 @@ print(`Score: {score}`)
 - Continue to [Glossary](/glossary)
 - Verify live API status in [Runtime Compatibility Baseline](/rive/runtime-compatibility)
 - Return to [Welcome to LERP](/)
+
+## Current release additions
+
+Course 1.5.0 covers Web 2.61.0 and the landing page uses React Canvas 4.45.0 with Canvas 2.61.0. See [drawing passes](/api/scene#drawing-passes), [Transition](/rive/protocols/transition-protocol), [Text and Font](/api/text), [ScrollEvent](/api/events#scroll-events), [instanced meshes](/api/drawing#instanced-meshes), [3D slices](/api/gpu-shaders#depth-slices) and [optional services](/api/data-input#current-optional-host-services). Check [host limitations](/rive/runtime-compatibility) before sharing a file across renderers.

@@ -1,3 +1,4 @@
+import courseCounts from '@/data/course-counts.json';
 import CodeTyper from "@/components/CodeTyper";
 import WordRotator from "@/components/WordRotator";
 import MouseRepulsor from "@/components/MouseRepulsor";
@@ -56,7 +57,7 @@ export default function Home() {
       {/* Why LERP */}
       <section className="why-lerp" id="why">
         <MouseRepulsor className="why-inner">
-          <span className="section-tag yellow">// the_gap</span>
+          <span className="section-tag yellow">{'// the_gap'}</span>
           <h2 className="wave-h2">
             You know
             <br />
@@ -98,7 +99,7 @@ export default function Home() {
 
           {/* s2-native card */}
           <div className="why-card card-native" data-repulse data-base-transform="rotate(4.5deg)">
-            <span className="section-tag purple">// rive_native</span>
+            <span className="section-tag purple">{'// rive_native'}</span>
             <h3>
               Built for
               <br />
@@ -113,7 +114,7 @@ export default function Home() {
 
           {/* s2-path card */}
           <div className="why-card card-path" data-repulse data-base-transform="rotate(0deg)">
-            <span className="section-tag yellow">// learning_path</span>
+            <span className="section-tag yellow">{'// learning_path'}</span>
             <div className="path-labels">
               <span className="pl1">1</span>
               <span className="pl2">2</span>
@@ -155,7 +156,7 @@ export default function Home() {
 
           {/* Stat cards (moved from hero) */}
           <div className="stat-card card-77" data-repulse data-base-transform="rotate(-5deg)">
-            <span className="stat-num">90</span>
+            <span className="stat-num">{courseCounts.docsPages}</span>
             <span className="stat-accent" />
             <span className="stat-label">docs pages</span>
             <span className="stat-desc">Lessons, reference, projects, and workflow docs.</span>
@@ -164,7 +165,7 @@ export default function Home() {
           <div className="stat-card card-189" data-repulse data-base-transform="rotate(9deg)">
             <span className="stat-label-top">QUIZZES</span>
             <span className="stat-accent" />
-            <span className="stat-num">203</span>
+            <span className="stat-num">{courseCounts.quizzes}</span>
             <span className="stat-desc">
               Multiple-choice &amp; code
               <br />
@@ -185,7 +186,7 @@ export default function Home() {
           </div>
 
           <div className="code-editorial">
-            <span className="section-tag lime">// not_computer_science</span>
+            <span className="section-tag lime">{'// not_computer_science'}</span>
             <span className="ed-line1">Rive Luau</span>
             <span className="ed-line2">empowers</span>
             <span className="ed-line3"><WordRotator /></span>
@@ -199,12 +200,12 @@ Every lesson maps to production workflows. You write real scripts in the Rive Ed
 
           {/* Stat cards (moved from hero) */}
           <div className="stat-card card-201" data-repulse data-base-transform="rotate(4deg)">
-            <span className="stat-num">222</span>
+            <span className="stat-num">{courseCounts.exercises}</span>
             <span className="stat-accent-v" />
             <div className="stat-right">
               <span className="stat-label">exercises</span>
               <span className="stat-desc">
-                Hands-on coding challenges validated in real-time.
+                Exercises with an answer checker.
               </span>
             </div>
           </div>
@@ -228,12 +229,12 @@ Every lesson maps to production workflows. You write real scripts in the Rive Ed
           </div>
 
           <div className="stat-card card-10" data-repulse data-base-transform="rotate(5deg)">
-            <span className="stat-num">11</span>
+            <span className="stat-num">{courseCounts.protocolLessons}</span>
             <span className="stat-accent-v" />
             <div className="stat-right">
               <span className="stat-label">protocol lessons</span>
               <span className="stat-desc">
-                Structured patterns for every Rive runtime API.
+                Patterns for drawing, data, input and layout.
               </span>
             </div>
           </div>
@@ -246,7 +247,7 @@ Every lesson maps to production workflows. You write real scripts in the Rive Ed
       {/* Curriculum */}
       <section className="curriculum" id="curriculum">
         <div className="cur-header">
-          <span className="section-tag cyan">// the_curriculum</span>
+          <span className="section-tag cyan">{'// the_curriculum'}</span>
           <span className="cur-h1">Eight parts.</span>
           <span className="cur-h2">Zero filler.</span>
         </div>
@@ -261,7 +262,7 @@ Every lesson maps to production workflows. You write real scripts in the Rive Ed
       <section className="faq-section" id="faq">
         <div className="faq-inner">
           <div className="faq-header">
-            <span className="section-tag emerald">// frequently_asked</span>
+            <span className="section-tag emerald">{'// frequently_asked'}</span>
             <span className="faq-h1">Common</span>
             <span className="faq-h2">questions.</span>
             <p className="faq-desc">
@@ -325,7 +326,7 @@ Every lesson maps to production workflows. You write real scripts in the Rive Ed
           <span className="badge-val">Accounts</span>
         </div>
         <div className="cta-badge badge-lessons">
-          <span className="badge-label">91</span>
+          <span className="badge-label">{courseCounts.docsPages}</span>
           <span className="badge-val">Docs Pages</span>
         </div>
         <div className="cta-badge badge-oss">
@@ -340,7 +341,7 @@ Every lesson maps to production workflows. You write real scripts in the Rive Ed
             </div>
             <div className="footer-center">
               <span className="footer-tagline">
-                The interactive scripting course for Rive.
+                LERP 1.5.0 · Rive Web 2.61.0
               </span>
               <span className="footer-copy">
                 © 2026 IVG Design. MIT License.
@@ -358,6 +359,7 @@ Every lesson maps to production workflows. You write real scripts in the Rive Ed
                 <h4>reference</h4>
                 <a href="/apps/lerp/category/api-reference">api docs</a>
                 <a href="/apps/lerp/oop/prototype-based">oop patterns</a>
+                <a href="/apps/lerp/rive/runtime-compatibility">runtime compatibility</a>
                 <a href="/apps/lerp/site-map">site map</a>
                 <a href="/apps/lerp/sitemap.xml">xml sitemap</a>
                 <a href="/apps/lerp/llms.txt">llms.txt</a>
