@@ -1,7 +1,7 @@
 ---
 sidebar_position: 9
 title: Styling
-description: PaintDefinition, PaintStyle, BlendMode, StrokeCap, StrokeJoin, GradientStop
+description: PaintDefinition, blend and gradient styling, with authored renderer availability
 keywords:
   - rive
   - luau
@@ -202,3 +202,9 @@ local gradient = Gradient.linear(
 
 - Continue to [Hierarchy](/api/hierarchy)
 - Need a refresher? Review [Quick Reference](/quick-reference)
+
+## Released paint additions
+
+`Paint.blendMode` accepts `"additive"`, and `Paint.gradientTransform` reads a Mat2D (identity by default). Supply a Mat2D when changing that transform. Authored angular gradients and inner/outer stroke placement do not establish `Gradient.angular` or a Luau `Paint.strokePosition` member.
+
+The signed Web probes read back additive Paint and the identity transform. An authored additive amount, a nonidentity gradient transform and [image blending](/api/drawing#authored-renderer-boundaries) each need their own pixel check. The previous mask and additive-amount observations remain [historical](/rive/rive-doc-errata#lerp-gap-038).

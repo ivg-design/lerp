@@ -2,6 +2,7 @@
 > Canonical URL: https://forge.mograph.life/apps/lerp/
 > Purpose: Practical training for Rive Luau scripting, from fundamentals to advanced protocols.
 > Language: English
+> Course 1.5.0 covers Web 2.61.0. See the December 26, 2026 host and editor limits below.
 
 ## Audience
 - Motion designers and technical artists using Rive
@@ -9,6 +10,11 @@
 - Teams standardizing scripting patterns and code quality
 
 ## Preferred Source URLs
+- https://forge.mograph.life/apps/lerp/rive/runtime-compatibility
+- https://forge.mograph.life/apps/lerp/rive/rive-doc-errata
+- https://forge.mograph.life/apps/lerp/changelog
+- https://forge.mograph.life/apps/lerp/api/scene
+- https://forge.mograph.life/apps/lerp/api/text
 - https://forge.mograph.life/apps/lerp/
 - https://forge.mograph.life/apps/lerp/quick-reference
 - https://forge.mograph.life/apps/lerp/glossary
@@ -30,6 +36,11 @@
 - Projects: https://forge.mograph.life/apps/lerp/projects/interactive-button
 
 ## Rive Protocol References
+- Visual Transition: https://forge.mograph.life/apps/lerp/rive/protocols/transition-protocol
+- Transition Condition: https://forge.mograph.life/apps/lerp/rive/protocols/transition-condition-protocol
+- Listener Action: https://forge.mograph.life/apps/lerp/rive/protocols/listener-action-protocol
+- Scripted Interpolator: https://forge.mograph.life/apps/lerp/rive/protocols/scripted-interpolator-protocol
+- Test Protocol: https://forge.mograph.life/apps/lerp/rive/protocols/test-protocol
 - Node Protocol: https://forge.mograph.life/apps/lerp/rive/protocols/node-protocol
 - Node Lifecycle: https://forge.mograph.life/apps/lerp/rive/protocols/node-lifecycle
 - Util Protocol: https://forge.mograph.life/apps/lerp/rive/protocols/util-protocol

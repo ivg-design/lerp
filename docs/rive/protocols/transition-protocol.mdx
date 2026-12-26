@@ -1,0 +1,74 @@
+---
+sidebar_position: 9
+title: Transition Protocol
+description: Compose outgoing and incoming children with the Rive Luau Transition protocol
+---
+
+import Quiz from '@site/src/components/Quiz';
+import ExerciseValidator from '@site/src/components/ExerciseValidator';
+
+# Transition Protocol
+
+`Transition<T>` draws the visual change between a container's active children. **TransitionCondition** instead evaluates a boolean state-machine condition; it cannot stand in for this protocol. This lesson is source/docs-confirmed at Web 2.61.0 / C++ 68fb9d79c264. Reference availability does not prove a particular editor attachment workflow.
+
+| Member | Contract |
+|---|---|
+| init(self,context) | Optional initialization, returns boolean |
+| changed(self,from,to,direction) | Optional; starts for a change between nonempty children; interruption reports the previously incoming child as outgoing |
+| advance(self,seconds) | Returns true while running and false when complete |
+| draw(self,renderer,from,to) | Composites temporary child handles; either child may be nil |
+| managesTo | Defaults true. For an incoming design child, false leaves it to normal drawing and passes nil to draw. Incoming list instances always stay script-managed |
+
+Exact 68fb9d79c264 starts a scripted transition only when both previous and next selections are nonempty. In both published Web 2.61.0 renderers, the signed QA fixture initializes the script but settles the first empty→A selection instantly without calling `changed`. The current public reference instead describes `from=nil` on first show. Keep the nullable interface guards: they remain defensive. For an incoming design child, `managesTo=false` passes `to=nil` to `draw`; an incoming list instance stays script-composited because it has no normal draw-loop entry. The signed QA uses default-true management and does not execute that false/design-child branch. See [the source/reference correction](/rive/rive-doc-errata#lerp-gap-028).
+
+Each `TransitionChild` provides `draw`, `width`, `height` and a nullable `artboard` view. Use the child handle only during the callback. A borrowed [ArtboardView](/api/hierarchy#node-references) and nodes from it can survive until completion, replacement or interruption. Obtain a fresh view on the next change. Save and restore renderer state around each draw.
+
+## A short crossfade
+
+```lua title="runtime-v0653-transition.luau"
+type Crossfade = { progress: number }
+
+local function changed(self: Crossfade, from: TransitionChild?, to: TransitionChild?, direction: number)
+    self.progress = 0
+end
+
+local function advance(self: Crossfade, seconds: number): boolean
+    self.progress = math.min(1, self.progress + seconds / 0.25)
+    return self.progress < 1
+end
+
+local function draw(self: Crossfade, renderer: Renderer, from: TransitionChild?, to: TransitionChild?)
+    if from then
+        renderer:save()
+        renderer:modulateOpacity(1 - self.progress)
+        from:draw(renderer)
+        renderer:restore()
+    end
+    if to then
+        renderer:save()
+        renderer:modulateOpacity(self.progress)
+        to:draw(renderer)
+        renderer:restore()
+    end
+end
+
+return function(): Transition<Crossfade>
+    return { progress = 0, changed = changed, advance = advance, draw = draw }
+end
+```
+
+The container chooses the active child; the script only controls compositing. Inputs can drive duration or direction, but do not introduce undocumented container properties into Luau.
+
+## Check your understanding
+
+<Quiz id="transition-visual-q1" question="Which protocol composites outgoing and incoming children?" options={[{text: 'Transition', correct: true}, {text: 'TransitionCondition', correct: false}]} explanation="Transition draws visual child changes; TransitionCondition evaluates a boolean condition." />
+
+### Exercise: optional-child safety
+
+The callback interface permits an absent outgoing handle. Which value must the code check before drawing it? Print `ANSWER: from`. The guard does not imply that the released runtime calls `changed` on the first empty→nonempty selection.
+
+<ExerciseValidator exerciseId="rive-transition-visual-1" expectedAnswer="ANSWER: from" />
+
+## Validation boundaries
+
+In the December 26 check, both Canvas and WebGL2 executed initialization, forward and reverse changes, interruption and completion. Both matched the intermediate blend and final pixels on the tested offscreen surface. A separate check of renderer color modulation still differs across hosts. See [the renderer record](/rive/rive-doc-errata#lerp-gap-041).

@@ -17,7 +17,7 @@ keywords:
 Use this reference to look up the `Interpolator<T>` callback signatures and fallback rules for custom easing in Rive Luau. For a worked quadratic ease-in, value table and exercise, follow the [custom easing lesson](/rive/protocols/scripted-interpolator-protocol).
 
 :::info Runtime baseline
-This page reflects released Web `2.42.1` -> C++ `runtime-v0.1.384`, with
+This page reflects released Web `2.61.0` -> C++ `68fb9d79c264`, with
 source pins tracked in [Runtime Compatibility Baseline](/rive/runtime-compatibility).
 :::
 
@@ -59,7 +59,7 @@ transformValue(self: T, valueFrom: number, valueTo: number, factor: number): num
 
 ### Runtime fallback behavior
 
-The [pinned runtime implementation](https://github.com/rive-app/rive-runtime/blob/45d4d01dfd1fe70d3f9e73764538c16f63a04d07/src/scripted/scripted_interpolator.cpp) provides these fallbacks when a callback is absent or its call fails:
+The [pinned runtime implementation](https://github.com/rive-app/rive-runtime/blob/68fb9d79c2644da77e2742a48f54b334f23ac641/src/scripted/scripted_interpolator.cpp) provides these fallbacks when a callback is absent or its call fails:
 - `transform` falls back to the input factor unchanged.
 - `transformValue` falls back to linear interpolation (`from + (to - from) * factor`).
 

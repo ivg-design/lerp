@@ -32,7 +32,7 @@ Spawn and manage Rive components at runtime to build particle systems, object po
 Rive lets you instance Artboards from script inputs. This is how you build reusable components (particles, enemies, cards, etc.) with real Rive visuals that can be spawned and controlled from code.
 
 :::info Nested-artboard behavior at the accepted target
-`runtime-v0.1.384` keeps nested-artboard semantic state on the nested instance,
+`68fb9d79c264` keeps nested-artboard semantic state on the nested instance,
 preserves nonzero nested origins through the layout matrix, and keeps focus
 ownership on the root artboard's FocusManager. These are runtime behavior
 corrections, not new Artboard methods. Re-test semantics, focus, layout, and
@@ -279,6 +279,10 @@ end
   ]}
   explanation="The :instance() method creates a new independent instance of the component artboard that you can position and animate separately."
 />
+
+## Instance lifetime
+
+With format 7.6, initially collapsed nested artboards normally wait for first display unless the file disables deferral. A child may only become available on first use. Guard lookups and reacquire borrowed nodes when a transition or a replacement invalidates them. This timing is source-confirmed. The current browser tests measured [drawing order](/api/scene#drawing-passes), without timing deferred creation.
 
 ## Next Steps
 

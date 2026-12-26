@@ -1,0 +1,57 @@
+---
+sidebar_position: 7
+title: Text and Font API
+description: Rive Luau raw Text and Font APIs with separate authored-text and host evidence
+---
+
+# Text and Font API
+
+Web 2.61.0 / C++ 68fb9d79c264 registers raw `Text` and a richer `Font` API. This is different from authored Text objects, TextInput settings, global text styles or keyed fontAssetId. Exact source and current public docs confirm the signatures; typography and host support need real rendered examples.
+
+## Font assets and decoding
+
+`context:font(name): Font?` retrieves a file font asset. `Font.decode(bytes): Font?` decodes font bytes in text-enabled hosts; a project font is not a Blob asset. Guard both the optional property handle from `getFont` and its nullable value (`PropertyFont = Property<Font?>`). The setter accepts a non-null Font in the runtime even though current static typing permits a nil write. Both published Web 2.61.0 renderers reject an explicit nil write in the signed negative probe with `Font expected, got nil`; see [errata](/rive/rive-doc-errata#lerp-gap-031).
+
+Font exposes ascent/descent/capHeight/xHeight at one-point size, weight, isItalic, axes and feature tags. Methods include lineHeight(size), hasGlyph(codepoint), axisValue(tag), withOptions(axes?,features?) and glyphPath(glyphId). Ascent/cap-height metrics grow negative upward. `withOptions` returns a font variant; raw font/text operations require the host's text support.
+
+## Authored text and input validation
+
+On December 26, both 2.61.0 Web renderers drew glyphs using the signed Font example and returned three nil values for an empty caret read. Changing the keyed authored font changed the rendered image in each host. The Web fallback check also requested weight 700 for Arabic text and distinguished its ink from weight 400. These tests leave regular-text selection, physical IME and broader shaping coverage open. See [input scope](/rive/rive-doc-errata#lerp-gap-039).
+
+## Raw text
+
+Create `Text.new()`, append runs with a `TextRunStyle` (font, size and paint), set sizing/wrap/direction/align/wordBreak and draw. Fields include maxWidth, maxHeight, paragraphSpacing, length, isEmpty and lineCount. Methods include clear, draw(renderer,paint?), bounds, line, lines, hitTest, caret and selectionRects.
+
+Text indices are **one-based Unicode codepoints**. Mesh instance indices are separately zero-based. `Text:line(index)` errors for an invalid index. `caret(index)` can return no values when empty or without a visual position; guard all three returned coordinates before arithmetic. The public reference's plain three-number caret signature understates this source behavior.
+
+```lua title="runtime-v0653-text.luau"
+type Label = { text: Text }
+
+local function init(self: Label, context: Context): boolean
+    local font = context:font("course-font")
+    if not font then return false end
+    self.text:append("Hello, Rive", { font = font, size = 28, paint = Paint.new() })
+    self.text.sizing = "fixed"
+    self.text.maxWidth = 280
+    self.text.maxHeight = 100
+    self.text.align = "start"
+    self.text.wordBreak = "normal"
+    local x, top, bottom = self.text:caret(1)
+    if x and top and bottom then print(x, top, bottom) end
+    return true
+end
+
+local function draw(self: Label, renderer: Renderer)
+    self.text:draw(renderer)
+end
+
+return function(): Node<Label>
+    return { text = Text.new(), init = init, draw = draw }
+end
+```
+
+This example expects a font asset named `course-font`. Rendering must verify actual shaping, direction, wrapping, layout and fallback behavior, not just buffer/field construction. Line/glyph handles must be refreshed when text/layout changes. See the [official Text](https://rive.app/docs/scripting/api-reference/text/text) and [Font](https://rive.app/docs/scripting/api-reference/text/font) references.
+
+## Drawing part of a layout
+
+`text:drawLines(renderer, first, last, paint?)` uses an inclusive one-based range. The runtime clips it to available lines. The `"justify"` alignment stretches lines except the final line of a paragraph. A run may provide `highlight`, `underline` or `strikethrough` paints. Authored language tags and fallback-font choices can also affect the displayed result. This release review confirms the API in source. It did not render every decoration or locale.

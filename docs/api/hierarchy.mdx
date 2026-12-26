@@ -20,7 +20,7 @@ import Term from '@site/src/components/Term';
 
 :::info Runtime baseline
 `NodeReadData.paint`, `node:asPath()`, and `node:asPaint()` remain tracked in
-the September 14, 2026 compatibility baseline. See
+the December 26, 2026 compatibility baseline. See
 [Runtime Compatibility Baseline](/rive/runtime-compatibility) for the released
 Web line and source pins.
 :::
@@ -95,6 +95,28 @@ node:asPaint(): Paint?
 
 ---
 
+## Node references {#node-references}
+
+An `Input<NodeRef>` selects a node in the same artboard. Its `get()` returns a writable `NodeData?`. Check for a missing or deleted target. `node:bounds()` reports local minimum and maximum vectors, and `node:worldBounds()` returns the enclosing world-space box. Each measures the node’s own extent. A group can have zero size even when its children draw content.
+
+```lua title="web-261-selection.luau"
+--!strict
+type Selection = { target: Input<NodeRef> }
+
+local function update(self: Selection)
+    local node = self.target:get()
+    if not node then return end
+    local low, high = node:worldBounds()
+    print(node.name, high.x - low.x, high.y - low.y)
+end
+
+return function(): Node<Selection>
+    return { target = late(), update = update }
+end
+```
+
+`context:node()` returns the script’s node where available. `context:artboard()` and `TransitionChild.artboard` can return a borrowed `ArtboardView`. It can find and move nodes while the owner is valid. For playback, instancing or [drawing passes](/api/scene#drawing-passes), use an owned Artboard. The [NodeRef reference](https://rive.app/docs/scripting/api-reference/artboards/node-ref) describes selection. The bounds calls are source-confirmed, with no new editor validation.
+
 ## Layout
 
 Scripted layout that fits into layout boxes.
@@ -127,7 +149,7 @@ end
 ```
 
 :::info Existing callback compatibility
-Direct Web `2.42.1`, C++ `runtime-v0.1.384`, and the current editor/LSP surface
+Direct Web `2.61.0`, C++ `68fb9d79c264`, and the previously recorded editor declarations
 agree on the three-argument form. `displayScale` is device pixels per layout
 point. Existing two-parameter Luau callbacks remain compatible because extra
 arguments are ignored.
@@ -140,3 +162,7 @@ arguments are ignored.
 - Continue to [System](/api/system)
 - Verify surface status in [Runtime Compatibility Baseline](/rive/runtime-compatibility)
 - Need a refresher? Review [Quick Reference](/quick-reference)
+
+## Drawable custom-property boundary
+
+Released source supports Drawable custom-property keys, typed property reads, visiting and modulated drawing. Keep PropertyKey/DrawableProperty/DrawablePropertyKind separate from arbitrary authored component fields. `Drawable:properties()` enumeration is compiled only with `WITH_RIVE_TOOLS`; it is not in the portable default course/analyzer surface. Refer to the current [Drawable reference](https://rive.app/docs/scripting/api-reference/artboards/drawable) for reads and visitor signatures.

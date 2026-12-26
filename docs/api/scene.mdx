@@ -43,6 +43,46 @@ Renders the artboard.
 artboard:draw(renderer: Renderer)
 ```
 
+#### Drawing passes {#drawing-passes}
+
+`artboard:drawingPasses()` returns the active pass numbers in ascending order, including nested content where it participates in the parent order. Ordinary `draw` includes every pass. To treat background layers differently, iterate those numbers and replace the full draw with one `artboard:drawPass(renderer, pass)` per number. Both operations appear in the [Artboard reference](https://rive.app/docs/scripting/api-reference/artboards/artboard).
+
+A drawable normally inherits its nearest ancestor’s pass. An explicit zero selects pass zero even under another pass. The runtime clamps authored values to −16 through 15, but a call outside this range raises an error. A scoped host keeps its internal ordering together. Hit testing also accounts for pass order, so inspect the active frame when content overlaps.
+
+The example halves the opacity of negative passes. Supply a separate artboard as `source`. Use an owned instance here because a borrowed view cannot draw.
+
+```lua title="web-261-passes.luau"
+--!strict
+type Layered = { source: Input<Artboard>, scene: Artboard? }
+
+local function init(self: Layered, context: Context): boolean
+    self.scene = self.source:instance()
+    return self.scene ~= nil
+end
+
+local function advance(self: Layered, seconds: number): boolean
+    local scene = self.scene
+    return scene ~= nil and scene:advance(seconds)
+end
+
+local function draw(self: Layered, renderer: Renderer)
+    local scene = self.scene
+    if not scene then return end
+    for _, pass in scene:drawingPasses() do
+        renderer:save()
+        if pass < 0 then renderer:modulateOpacity(0.5) end
+        scene:drawPass(renderer, pass)
+        renderer:restore()
+    end
+end
+
+return function(): Node<Layered>
+    return { source = late(), scene = nil, init = init, advance = advance, draw = draw }
+end
+```
+
+The [browser probe](/rive/runtime-compatibility#host-behavior) measured authored, animated and bound stacking. Native tests exercised both Luau methods and rejected out-of-range draws. This lesson script passed static analysis. Its specific callback and editor setup remain untested.
+
 #### `artboard:advance(deltaTime)`
 
 Advances animations. Returns false when done (non-looping).
@@ -90,6 +130,10 @@ Adds the artboard's geometry to a <Term>Path</Term>, optionally transformed.
 ```lua
 artboard:addToPath(path: Path, transform?: Mat2D)
 ```
+
+#### Forwarding keyboard, text and scroll input
+
+For a hosted state machine, forward `keyboardEvent(event)` or `textEvent(event)` on the artboard and use the boolean result to decide whether the host should consume it. Unhandled Tab can move focus in the hosted scene. `pointerScroll(event)` returns a numeric hit result. Keep scroll coordinates local to the destination. See [ScrollEvent](/api/events#scroll-events).
 
 #### Pointer Methods (Event Forwarding)
 

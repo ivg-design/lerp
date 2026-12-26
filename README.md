@@ -4,6 +4,8 @@ LERP is a free, open-source interactive course for learning Rive Luau scripting.
 
 It is built for people who already understand visual animation workflows in Rive, but want to move into scripting, procedural behavior, data-driven interfaces, and interactive systems inside the Rive Editor.
 
+Course **1.5.0** covers Web **2.61.0**. The [December 26 compatibility review](docs/rive/runtime-compatibility.mdx) separates browser results, runtime source, public documentation and editor availability. The landing uses React Canvas 4.45.0 with Canvas 2.61.0.
+
 Live course: https://forge.mograph.life/apps/lerp/
 
 ---
@@ -23,11 +25,11 @@ Every exercise is designed around real scripting inside the Rive Editor.
 ## What the course includes
 
 - 8 structured parts
-- 90 docs and reference pages
-- 222 hands-on coding exercises
-- 203 quizzes
+- 93 docs and reference pages
+- 210 answer-checker exercises
+- 204 quizzes
 - 4 guided project paths
-- 11 Rive protocol lessons
+- 12 Rive protocol lessons
 - real-time validation
 - zero paywalls
 - no account required
@@ -116,6 +118,8 @@ Topics include:
 - Path Effect protocol
 - Listener Action protocol
 - Transition Condition protocol
+- Visual Transition protocol
+- ScriptedInterpolator protocol
 - Util protocol
 - Test protocol
 
@@ -125,12 +129,13 @@ Higher-level patterns for creating richer systems and visuals.
 Topics include:
 - core types
 - Drawing API
+- raw Text and Font API
 - ViewModels
 - Listener protocol
 - game logic
 - instantiation
 - procedural techniques
-- early-access GPU shaders and 3D-style rendering
+- host-dependent GPU shaders and 3D-style rendering
 
 ### Part 07 — Best Practices
 Production-focused guidance for writing maintainable and efficient scripts.
@@ -148,7 +153,7 @@ Projects:
 - Interactive Button — pointer input + ViewModel triggers
 - Data Visualization — bar chart driven by ViewModel data
 - Catch the Stars — mini-game with clicking, scoring, and physics
-- GPU Shader Example Labs — early-access GPUCanvas, shader, texture, and post-processing labs
+- GPU Shader Example Labs — host-dependent GPUCanvas, shader, texture, and post-processing labs
 
 ---
 

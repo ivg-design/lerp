@@ -16,14 +16,13 @@ import Term from '@site/src/components/Term';
 
 # Choose a Rive script type
 
-Rive provides **8 runtime/course script types**, each designed for a specific
-purpose. The editor also exposes `FileFormat` and `TextFileFormat` extension
+The table below covers nine common script types. The editor also exposes `FileFormat` and `TextFileFormat` extension
 protocols for custom documents; those are covered separately because they do
 not attach to an artboard or run as runtime behavior scripts.
 
 :::info Runtime baseline
-This overview is aligned to direct Web `2.42.1` -> C++
-`runtime-v0.1.384`. Current editor-only and later-source surfaces remain explicitly
+This overview is aligned to direct Web `2.61.0` -> C++
+`68fb9d79c264`. Current editor-only and later-source surfaces remain explicitly
 tiered. For versioned API tracking, see
 [Runtime Compatibility Baseline](/rive/runtime-compatibility).
 :::
@@ -49,11 +48,12 @@ Choose the protocol by what the script needs to control. Drawing new graphics an
 | Format a number or transform a bound value | [Converter script](./protocols/converter-protocol) | Transforms values in a data binding. |
 | Arrange and size layout children | [Layout script](./protocols/layout-protocol) | Extends Node behavior with layout measurement and resize callbacks. |
 | Run an action from a state machine listener | [ListenerAction script](./protocols/listener-action-protocol) | Runs when the configured listener triggers it. |
+| Blend outgoing and incoming children | [Transition script](./protocols/transition-protocol) | Controls compositing while the container selects a child. |
 | Reuse the same math in several scripts | [Util script](./protocols/util-protocol) | Exports shared functions for other scripts to require. |
 
 For advanced custom easing, the [ScriptedInterpolator lesson](./protocols/scripted-interpolator-protocol) works through factor remapping and value blending. Its runtime compatibility is documented separately from editor availability.
 
-## The 8 Script Types
+## Script types
 
 | Script Type | Primary Purpose | Placement / Binding Target |
 |-------------|-----------------|-----------|
@@ -62,6 +62,7 @@ For advanced custom easing, the [ScriptedInterpolator lesson](./protocols/script
 | **[Converter Script](#converter-script)** | Data transformation for bindings | Data bindings |
 | **[Path Effect Script](#path-effect-script)** | Modify path geometry | Strokes & Fills |
 | **[ListenerAction Script](#listeneraction-script)** | Custom logic on state machine listener events | State machine listeners |
+| **[Transition Script](./protocols/transition-protocol)** | Composite a change of active child | Transition container |
 | **[TransitionCondition Script](#transitioncondition-script)** | Custom transition evaluation logic | State machine transitions |
 | **[Util Script](#util-script)** | Shared code libraries | Nothing (imported) |
 | **[Test Script](#test-script)** | Unit testing Util Scripts | Nothing (run manually) |
@@ -90,10 +91,10 @@ result with `context:blob(name)`; they do not receive `FormatDocument` or
 **Key features:**
 - Lifecycle callbacks: `init`, `update`, `advance`, `draw`
 - Pointer event handlers: `pointerDown`, `pointerMove`, `pointerUp`
-- Current Editor-reference gamepad handlers: `gamepadConnected`, `gamepadEvent`, `gamepadDisconnected`
-- Source/runtime compatibility handlers: `textEvent`, `keyboardEvent` (not listed in the August 14 current Editor `Node<T>` reference)
+- Previously tested Editor-reference gamepad handlers: `gamepadConnected`, `gamepadEvent`, `gamepadDisconnected`
+- Source/runtime compatibility handlers: `textEvent`, `keyboardEvent` (not listed in the August 14 Editor `Node<T>` reference)
 - Access to <Term>Renderer</Term> for custom drawing
-- Access to `Canvas` / `GPUCanvas` render work from `draw` for offscreen and shader workflows (Early Access for GPU)
+- Access to `Canvas` / `GPUCanvas` render work from `draw` for offscreen and shader workflows (validate GPU host/export support)
 - Can have inputs from the editor
 
 **Placement:** A Node script is added to the artboard as a script node. You can leave it at the artboard root or nest it under a group/shape for normal hierarchy behavior such as transform inheritance and draw order. Nesting does not pass the parent shape's `NodeData` or `PathData` into the Node callbacks.
@@ -140,7 +141,7 @@ return function(): Layout<MyLayout>
 end
 ```
 
-At the Web `2.42.1` target, Rive dispatches
+At the Web `2.61.0` target, Rive dispatches
 `resize(self, size, displayScale)`. `displayScale` is device pixels per layout
 point. A scale change after a valid size redispatches the callback; an unchanged
 scale is silent. Existing two-parameter callbacks remain compatible.
@@ -447,6 +448,7 @@ Remember from [Part 1](/getting-started/how-rive-scripts-work#4-return-function-
 | Converter | `Converter<T, In, Out>` |
 | Path Effect | `PathEffect<T>` |
 | ListenerAction | `ListenerAction<T>` |
+| Transition | `Transition<T>` |
 | TransitionCondition | `TransitionCondition<T>` |
 | Util | Module table (no factory) |
 | Test | `Tests` function (no factory) |
@@ -457,3 +459,9 @@ Remember from [Part 1](/getting-started/how-rive-scripts-work#4-return-function-
 
 - Continue to [Inputs and Data Binding](/rive/inputs)
 - Need a refresher? Review [Quick Reference](/quick-reference)
+
+## Visual Transition and backend boundaries
+
+[Transition](/rive/protocols/transition-protocol) is the visual child-compositing protocol, separate from boolean TransitionCondition. It receives temporary TransitionChild handles and a Renderer; see the dedicated callback table and example.
+
+Luau utilities remain authored modules loaded by require. A ScriptModuleAsset holds a separate compiled WASM/AnimaScript payload; its module language/name and backend metadata do not become Luau globals. AnimaScript jobs/workers/shared memory/barriers/audio processing and the optional threaded WebGL2 package require their own backend/host, rather than changing every Luau script type. Optional script networking remains a build- and host-dependent service.

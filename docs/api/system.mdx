@@ -22,7 +22,7 @@ import Quiz from '@site/src/components/Quiz';
 System-level APIs and environment constraints.
 
 :::info Runtime baseline
-This page is aligned to released Web `2.42.1` -> C++ `runtime-v0.1.384`, with
+This page is aligned to released Web `2.61.0` -> C++ `68fb9d79c264`, with
 source pins tracked in [Runtime Compatibility Baseline](/rive/runtime-compatibility).
 :::
 
@@ -172,7 +172,7 @@ end)
 The `__gc` metamethod is also disabled.
 
 :::note Web host repair is not a Luau global
-The Web `2.42.1` line rebuilds Emscripten typed heap views from `wasmMemory`.
+The Web `2.61.0` line rebuilds Emscripten typed heap views from `wasmMemory`.
 That is an embedder/runtime compatibility fix and does not expose a memory
 object or heap-view API to sandboxed Luau.
 :::
@@ -308,3 +308,7 @@ end
 - Continue to [Quick Reference](/quick-reference)
 - Verify surface status in [Runtime Compatibility Baseline](/rive/runtime-compatibility)
 - Review key terms in [Glossary](/glossary)
+
+## Listener ownership at the Web 2.61.0 boundary
+
+Both `property:addListener(callback)` and `property:addListener(userdata,callback)` are source-backed, with matching removeListener overloads. The wrapper now stores a strong propertySelfRef for each subscription; letting a local variable go out of scope is not an unsubscribe operation. Keep the callback identity and explicitly remove it when the subscription ends; userdata/callback captures can otherwise retain object graphs. The older blanket keep-handles-alive explanation is historical, not the current lifetime rule. Trigger/list delivery and bounded module top-level execution still require behavior tests for the actual host. AnimaScript jobs/workers are not Luau APIs.

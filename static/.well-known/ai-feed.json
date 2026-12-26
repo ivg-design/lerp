@@ -1,6 +1,6 @@
 {
   "version": "1.0",
-  "generatedAt": "2026-09-14T00:00:00.000Z",
+  "generatedAt": "2026-12-26T00:00:00.000Z",
   "canonical": "https://forge.mograph.life/apps/lerp/",
   "site": {
     "name": "LERP",
@@ -220,7 +220,7 @@
     {
       "id": "api-assets",
       "title": "Assets",
-      "description": "Image, Blob, AudioSource, AudioSound, sampling, and Early Access GPU texture-view boundaries",
+      "description": "Image, Font, Blob, AudioSource, AudioSound, sampling, and host-dependent GPU texture-view boundaries",
       "url": "https://forge.mograph.life/apps/lerp/api/assets",
       "canonicalUrl": "https://forge.mograph.life/apps/lerp/api/assets",
       "group": "api",
@@ -309,7 +309,7 @@
     {
       "id": "api-drawing",
       "title": "Drawing",
-      "description": "Path, Paint, Gradient, and Renderer for custom drawing",
+      "description": "Path, Paint, Gradient, Renderer and measured authored-feature backend boundaries",
       "url": "https://forge.mograph.life/apps/lerp/api/drawing",
       "canonicalUrl": "https://forge.mograph.life/apps/lerp/api/drawing",
       "group": "api",
@@ -330,7 +330,7 @@
     {
       "id": "api-events",
       "title": "Events",
-      "description": "Current Editor event types, ListenerContext payloads, and Node gamepad callbacks",
+      "description": "Current event types, ListenerContext payloads, Node gamepad callbacks, and measured Web pointer-button boundaries",
       "url": "https://forge.mograph.life/apps/lerp/api/events",
       "canonicalUrl": "https://forge.mograph.life/apps/lerp/api/events",
       "group": "api",
@@ -481,7 +481,7 @@
     {
       "id": "api-styling",
       "title": "Styling",
-      "description": "PaintDefinition, PaintStyle, BlendMode, StrokeCap, StrokeJoin, GradientStop",
+      "description": "PaintDefinition, blend and gradient styling, with authored renderer availability",
       "url": "https://forge.mograph.life/apps/lerp/api/styling",
       "canonicalUrl": "https://forge.mograph.life/apps/lerp/api/styling",
       "group": "api",
@@ -519,6 +519,18 @@
         "output"
       ],
       "sourcePath": "docs/api/system.mdx",
+      "contentType": "documentation",
+      "language": "en"
+    },
+    {
+      "id": "api-text",
+      "title": "Text and Font API",
+      "description": "Rive Luau raw Text and Font APIs with separate authored-text and host evidence",
+      "url": "https://forge.mograph.life/apps/lerp/api/text",
+      "canonicalUrl": "https://forge.mograph.life/apps/lerp/api/text",
+      "group": "api",
+      "tags": [],
+      "sourcePath": "docs/api/text.mdx",
       "contentType": "documentation",
       "language": "en"
     },
@@ -1358,6 +1370,25 @@
       "language": "en"
     },
     {
+      "id": "rive-history-runtime-compatibility-2026-09-14",
+      "title": "Historical Runtime Baseline — September 14, 2026",
+      "description": "Versioned baseline separating released runtime, public docs, editor rollout, and later-source evidence",
+      "url": "https://forge.mograph.life/apps/lerp/rive/history/runtime-compatibility-2026-09-14",
+      "canonicalUrl": "https://forge.mograph.life/apps/lerp/rive/history/runtime-compatibility-2026-09-14",
+      "group": "rive",
+      "tags": [
+        "rive",
+        "runtime",
+        "compatibility",
+        "baseline",
+        "api",
+        "audit"
+      ],
+      "sourcePath": "docs/rive/history/runtime-compatibility-2026-09-14.mdx",
+      "contentType": "documentation",
+      "language": "en"
+    },
+    {
       "id": "rive-inputs",
       "title": "Inputs and Data Binding",
       "description": "Learn how to use script inputs and data binding in Rive Node Scripts",
@@ -1400,7 +1431,7 @@
     {
       "id": "rive-protocols-layout-protocol",
       "title": "Layout Script Protocol",
-      "description": "Programmatic control over Layout component sizing and positioning",
+      "description": "Layout script callbacks, authored grid and sizing behavior, and host evidence",
       "url": "https://forge.mograph.life/apps/lerp/rive/protocols/layout-protocol",
       "canonicalUrl": "https://forge.mograph.life/apps/lerp/rive/protocols/layout-protocol",
       "group": "rive",
@@ -1576,6 +1607,18 @@
       "language": "en"
     },
     {
+      "id": "rive-protocols-transition-protocol",
+      "title": "Transition Protocol",
+      "description": "Compose outgoing and incoming children with the Rive Luau Transition protocol",
+      "url": "https://forge.mograph.life/apps/lerp/rive/protocols/transition-protocol",
+      "canonicalUrl": "https://forge.mograph.life/apps/lerp/rive/protocols/transition-protocol",
+      "group": "rive",
+      "tags": [],
+      "sourcePath": "docs/rive/protocols/transition-protocol.mdx",
+      "contentType": "documentation",
+      "language": "en"
+    },
+    {
       "id": "rive-protocols-util-protocol",
       "title": "Util Script Protocol",
       "description": "Learn how to create reusable Util scripts for sharing code across Node scripts in Rive",
@@ -1598,7 +1641,7 @@
     {
       "id": "rive-rive-doc-errata",
       "title": "Rive Script Errata",
-      "description": "Living tracker of Rive scripting documentation corrections discovered during editor validation",
+      "description": "December 26, 2026 source, browser, analyzer and editor limits for Web 2.61.0",
       "url": "https://forge.mograph.life/apps/lerp/rive/rive-doc-errata",
       "canonicalUrl": "https://forge.mograph.life/apps/lerp/rive/rive-doc-errata",
       "group": "rive",
@@ -1616,18 +1659,11 @@
     {
       "id": "rive-runtime-compatibility",
       "title": "Runtime Compatibility Baseline",
-      "description": "Versioned baseline separating released runtime, public docs, editor rollout, and later-source evidence",
+      "description": "December 26, 2026 checks for LERP 1.5.0, Rive Web 2.61.0, Canvas, WebGL2 and the React landing page",
       "url": "https://forge.mograph.life/apps/lerp/rive/runtime-compatibility",
       "canonicalUrl": "https://forge.mograph.life/apps/lerp/rive/runtime-compatibility",
       "group": "rive",
-      "tags": [
-        "rive",
-        "runtime",
-        "compatibility",
-        "baseline",
-        "api",
-        "audit"
-      ],
+      "tags": [],
       "sourcePath": "docs/rive/runtime-compatibility.mdx",
       "contentType": "documentation",
       "language": "en"

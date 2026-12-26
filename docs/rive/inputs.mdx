@@ -942,7 +942,7 @@ Current TextInput behavior includes focus/cursor visibility, selection clearing
 on focus loss, clamped scrolling, Home/End and Shift+Home/End, Cmd/Ctrl+A,
 double-click word selection, and triple-click line selection. These are editor
 and runtime behavior corrections, not new Luau keyboard/text callback names.
-The Web `2.42.1` target also carries TextInput dirt/hug/edit/font fixes and text
+The Web `2.61.0` target also carries TextInput dirt/hug/edit/font fixes and text
 font-fit/background-feather corrections. Re-test the actual editable text and
 Hug fixture because those changes are behavioral.
 
@@ -953,8 +953,8 @@ be treated as a Luau event field.
 
 The pinned runtime source still contains `keyboardEvent` / `textEvent`
 callbacks with historical `KeyboardInvocation` / `TextInputInvocation`
-wrappers, but the current Editor `Node<T>` reference read for this audit does not list
-those callbacks. In `ListenerContext`, the current Editor payload types are
+wrappers, but the previously tested Editor `Node<T>` reference read in the earlier audit does not list
+those callbacks. In `ListenerContext`, the recorded Editor payload types are
 `KeyboardEvent` and `TextInput`. Do not invent TextInput methods in a script
 lesson, and confirm the editor node-setting surface before giving UI
 instructions.
@@ -1079,6 +1079,10 @@ end
 Use **inputs** for per-instance tuning (each script instance can have different values) and use **`context:viewModel()`** for the current node data context. Use **`context:rootViewModel()`** when you explicitly need root/artboard-level shared state.
 
 ---
+
+## Selecting an existing node
+
+Use [NodeRef](/api/hierarchy#node-references) for a node in the same scene. Its target may be missing. A node reference, a vector input and a byte buffer have distinct runtime representations. A serialized input record alone does not establish which controls a particular editor offers.
 
 ## Next Steps
 

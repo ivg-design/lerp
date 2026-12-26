@@ -1,5 +1,5 @@
 # LERP Full Knowledge Surface (llms-full)
-Generated: 2026-09-14T00:00:00.000Z
+Generated: 2026-12-26T00:00:00.000Z
 Canonical: https://forge.mograph.life/apps/lerp/
 Scope: Complete documentation route inventory with page metadata for AI retrieval and citation.
 
@@ -21,20 +21,21 @@ Scope: Complete documentation route inventory with page metadata for AI retrieva
 | Dynamic Instantiation | https://forge.mograph.life/apps/lerp/advanced/instantiation | docs/advanced/instantiation.mdx | Create and manage Rive artboard instances with Luau. Practice reusable components, runtime spawning, and collections of interactive objects. |
 | Procedural Geometry | https://forge.mograph.life/apps/lerp/advanced/procedural | docs/advanced/procedural.mdx | Dynamic Path generation, animated shapes, and particle systems in Rive |
 | ViewModels | https://forge.mograph.life/apps/lerp/advanced/viewmodels | docs/advanced/viewmodels.mdx | Binding scripts to ViewModels for reactive data-driven animations |
-| Assets | https://forge.mograph.life/apps/lerp/api/assets | docs/api/assets.mdx | Image, Blob, AudioSource, AudioSound, sampling, and Early Access GPU texture-view boundaries |
+| Assets | https://forge.mograph.life/apps/lerp/api/assets | docs/api/assets.mdx | Image, Font, Blob, AudioSource, AudioSound, sampling, and host-dependent GPU texture-view boundaries |
 | Rive Core Types API Reference | https://forge.mograph.life/apps/lerp/api/core-types | docs/api/core-types.mdx | Rive Luau API reference for Vector, Color, Mat2D, and Mat4: positions, colors, transforms, constructors, properties, and operations. |
 | Data & Input | https://forge.mograph.life/apps/lerp/api/data-input | docs/api/data-input.mdx | Input, Property, Context, and ViewModel for data binding |
 | Data Values | https://forge.mograph.life/apps/lerp/api/data-values | docs/api/data-values.mdx | Rive Luau API reference for typed DataValue containers and ViewModel properties, including numeric, string, boolean, and color values. |
-| Drawing | https://forge.mograph.life/apps/lerp/api/drawing | docs/api/drawing.mdx | Path, Paint, Gradient, and Renderer for custom drawing |
-| Events | https://forge.mograph.life/apps/lerp/api/events | docs/api/events.mdx | Current Editor event types, ListenerContext payloads, and Node gamepad callbacks |
+| Drawing | https://forge.mograph.life/apps/lerp/api/drawing | docs/api/drawing.mdx | Path, Paint, Gradient, Renderer and measured authored-feature backend boundaries |
+| Events | https://forge.mograph.life/apps/lerp/api/events | docs/api/events.mdx | Current event types, ListenerContext payloads, Node gamepad callbacks, and measured Web pointer-button boundaries |
 | File Formats | https://forge.mograph.life/apps/lerp/api/file-formats | docs/api/file-formats.mdx | FileFormat and TextFileFormat editor protocols, document intelligence, previews, and export-to-Blob behavior |
 | GPU Shaders | https://forge.mograph.life/apps/lerp/api/gpu-shaders | docs/api/gpu-shaders.mdx | GPUCanvas, Shader, GPUPipeline, GPUBuffer, GPUTexture, GPUSampler, bind groups, and shader descriptor types |
 | Hierarchy | https://forge.mograph.life/apps/lerp/api/hierarchy | docs/api/hierarchy.mdx | Rive Luau reference for node data, hierarchy access, transforms, and layout scripting, with compatibility notes and code examples. |
 | Rive Interpolator API — Luau callbacks | https://forge.mograph.life/apps/lerp/api/interpolation | docs/api/interpolation.mdx | Rive Luau Interpolator callback signatures, factor remapping, value blending and source-backed runtime fallback behavior. |
 | Path Effects | https://forge.mograph.life/apps/lerp/api/path-effects | docs/api/path-effects.mdx | PathCommand, PathData, PathEffect, and CommandType |
 | Scene | https://forge.mograph.life/apps/lerp/api/scene | docs/api/scene.mdx | Rive Luau scene API reference for artboards, nodes, and animations: properties, rendering, advancement, and independent instances. |
-| Styling | https://forge.mograph.life/apps/lerp/api/styling | docs/api/styling.mdx | PaintDefinition, PaintStyle, BlendMode, StrokeCap, StrokeJoin, GradientStop |
+| Styling | https://forge.mograph.life/apps/lerp/api/styling | docs/api/styling.mdx | PaintDefinition, blend and gradient styling, with authored renderer availability |
 | System | https://forge.mograph.life/apps/lerp/api/system | docs/api/system.mdx | Listener, EnumValues, Audio globals, and sandbox/runtime compatibility notes |
+| Text and Font API | https://forge.mograph.life/apps/lerp/api/text | docs/api/text.mdx | Rive Luau raw Text and Font APIs with separate authored-text and host evidence |
 | Architecture | https://forge.mograph.life/apps/lerp/best-practices/architecture | docs/best-practices/architecture.mdx |  |
 | Debugging | https://forge.mograph.life/apps/lerp/best-practices/debugging | docs/best-practices/debugging.mdx |  |
 | Performance | https://forge.mograph.life/apps/lerp/best-practices/performance | docs/best-practices/performance.mdx |  |
@@ -78,9 +79,10 @@ Scope: Complete documentation route inventory with page metadata for AI retrieva
 | Release & Deployment Workflow | https://forge.mograph.life/apps/lerp/release-workflow | docs/release-workflow.mdx | Canonical workflow for drafting, reviewing, releasing, deploying, and verifying LERP. |
 | Rive AI Agent | https://forge.mograph.life/apps/lerp/rive/ai-agent | docs/rive/ai-agent.mdx | Comprehensive guide to the Rive AI Coding Agent built into the editor |
 | Rive Environment | https://forge.mograph.life/apps/lerp/rive/environment | docs/rive/environment.mdx | Understand the Rive scripting environment, Console panel, script types, and sandbox limitations |
+| Historical Runtime Baseline — September 14, 2026 | https://forge.mograph.life/apps/lerp/rive/history/runtime-compatibility-2026-09-14 | docs/rive/history/runtime-compatibility-2026-09-14.mdx | Versioned baseline separating released runtime, public docs, editor rollout, and later-source evidence |
 | Inputs and Data Binding | https://forge.mograph.life/apps/lerp/rive/inputs | docs/rive/inputs.mdx | Learn how to use script inputs and data binding in Rive Node Scripts |
 | Converter Script Protocol | https://forge.mograph.life/apps/lerp/rive/protocols/converter-protocol | docs/rive/protocols/converter-protocol.mdx | Bidirectional data transformation for ViewModel bindings |
-| Layout Script Protocol | https://forge.mograph.life/apps/lerp/rive/protocols/layout-protocol | docs/rive/protocols/layout-protocol.mdx | Programmatic control over Layout component sizing and positioning |
+| Layout Script Protocol | https://forge.mograph.life/apps/lerp/rive/protocols/layout-protocol | docs/rive/protocols/layout-protocol.mdx | Layout script callbacks, authored grid and sizing behavior, and host evidence |
 | Rive ListenerAction Protocol — State Machine Scripts | https://forge.mograph.life/apps/lerp/rive/protocols/listener-action-protocol | docs/rive/protocols/listener-action-protocol.mdx | Run Luau code from Rive state machine listeners. Learn ListenerAction setup, its performAction callback, and how it differs from property listeners. |
 | Listeners | https://forge.mograph.life/apps/lerp/rive/protocols/listener-protocol | docs/rive/protocols/listener-protocol.mdx | Learn about Listener functions in Rive - property listeners, pointer events, and cross-script communication |
 | Node Lifecycle | https://forge.mograph.life/apps/lerp/rive/protocols/node-lifecycle | docs/rive/protocols/node-lifecycle.mdx | Understand when each Node script callback runs in Rive |
@@ -89,9 +91,10 @@ Scope: Complete documentation route inventory with page metadata for AI retrieva
 | Custom Easing in Rive — Interpolator | https://forge.mograph.life/apps/lerp/rive/protocols/scripted-interpolator-protocol | docs/rive/protocols/scripted-interpolator-protocol.mdx | Work through quadratic easing in Rive Luau with Interpolator. Learn factor remapping, value blending, fallback behavior and runtime compatibility. |
 | Test Script Protocol | https://forge.mograph.life/apps/lerp/rive/protocols/test-protocol | docs/rive/protocols/test-protocol.mdx | Write and organize Rive Luau test scripts with cases, groups, expect matchers, and fixtures, then interpret results in the editor. |
 | TransitionCondition Script Protocol | https://forge.mograph.life/apps/lerp/rive/protocols/transition-condition-protocol | docs/rive/protocols/transition-condition-protocol.mdx | Learn the Rive TransitionCondition script protocol for custom state-machine transition logic, with lifecycle methods and examples. |
+| Transition Protocol | https://forge.mograph.life/apps/lerp/rive/protocols/transition-protocol | docs/rive/protocols/transition-protocol.mdx | Compose outgoing and incoming children with the Rive Luau Transition protocol |
 | Util Script Protocol | https://forge.mograph.life/apps/lerp/rive/protocols/util-protocol | docs/rive/protocols/util-protocol.mdx | Learn how to create reusable Util scripts for sharing code across Node scripts in Rive |
-| Rive Script Errata | https://forge.mograph.life/apps/lerp/rive/rive-doc-errata | docs/rive/rive-doc-errata.mdx | Living tracker of Rive scripting documentation corrections discovered during editor validation |
-| Runtime Compatibility Baseline | https://forge.mograph.life/apps/lerp/rive/runtime-compatibility | docs/rive/runtime-compatibility.mdx | Versioned baseline separating released runtime, public docs, editor rollout, and later-source evidence |
+| Rive Script Errata | https://forge.mograph.life/apps/lerp/rive/rive-doc-errata | docs/rive/rive-doc-errata.mdx | December 26, 2026 source, browser, analyzer and editor limits for Web 2.61.0 |
+| Runtime Compatibility Baseline | https://forge.mograph.life/apps/lerp/rive/runtime-compatibility | docs/rive/runtime-compatibility.mdx | December 26, 2026 checks for LERP 1.5.0, Rive Web 2.61.0, Canvas, WebGL2 and the React landing page |
 | Script Capability Matrix | https://forge.mograph.life/apps/lerp/rive/script-capability-matrix | docs/rive/script-capability-matrix.mdx | Comprehensive matrix of what each Rive script type can access, what parameters it receives, and what it cannot do |
 | Rive Script Types — Choose a Luau Protocol | https://forge.mograph.life/apps/lerp/rive/script-types | docs/rive/script-types.mdx | Compare Rive Node, Layout, Converter, Path Effect and state machine scripts. Choose the right Luau protocol and follow its lesson and example. |
 | Site Map | https://forge.mograph.life/apps/lerp/site-map | docs/site-map.mdx | Crawl-friendly index of every canonical LERP page. |

@@ -228,14 +228,14 @@ Every Node script you write will follow this structure. The exported type define
 | `gamepadEvent` | Optional | `self`, `event: GamepadEvent` | none | A gamepad button or axis changes |
 | `gamepadDisconnected` | Optional | `self`, `event: GamepadDisconnected` | none | A gamepad session disconnects |
 
-The three gamepad callbacks above are present in the current Editor `Node<T>`
+The three gamepad callbacks above are present in the previously tested Editor `Node<T>`
 reference and passed an analyzer probe on August 14, 2026. That probe did not
 execute hardware gamepad dispatch. See [Events](/api/events#gamepad-events) for
 the full payload fields and the matching `ListenerContext` guard/accessor triad.
 
 Source-level `keyboardEvent` / `textEvent` callbacks are tracked separately in
 the [runtime compatibility baseline](/rive/runtime-compatibility): they are not
-listed in the current Editor `Node<T>` reference snapshot, so do not infer
+listed in the previously tested Editor `Node<T>` reference snapshot, so do not infer
 Editor-reference parity from the source wrapper names alone.
 
 :::info GPU and offscreen canvas callback
@@ -894,3 +894,7 @@ Every Node script follows the same protocol. Once that structure is correct, you
 
 - Continue to [Node Lifecycle](/rive/protocols/node-lifecycle)
 - Need a refresher? Review [Quick Reference](/quick-reference)
+
+## Wheel and trackpad callbacks
+
+The released 68fb9d79c264 Node surface includes `pointerScroll(self,event: ScrollEvent)`. It is a separate callback from pointerDown/Move/Up/Exit. Read the [event and claim contract](/api/events#scroll-events); touch continues through pointer callbacks. A declaration does not prove host wheel forwarding, so test the exact exported host.

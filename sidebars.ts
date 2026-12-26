@@ -83,6 +83,7 @@ const sidebars: SidebarsConfig = {
             'rive/protocols/path-effect-protocol',
             'rive/protocols/listener-action-protocol',
             'rive/protocols/transition-condition-protocol',
+            'rive/protocols/transition-protocol',
             'rive/protocols/scripted-interpolator-protocol',
             'rive/protocols/util-protocol',
             'rive/protocols/test-protocol',
@@ -140,6 +141,7 @@ const sidebars: SidebarsConfig = {
         'api/events',
         'api/interpolation',
         'api/assets',
+        'api/text',
         'api/file-formats',
         'api/path-effects',
         'api/data-values',
@@ -191,7 +193,7 @@ const sidebars: SidebarsConfig = {
     {
       type: 'html',
       value:
-        '<div class="sidebar-author-meta"><strong>Author:</strong> IVG Design (I.V.Gusinski)<br/><strong>Last reviewed:</strong> September 1, 2026<br/><strong>Editorial standard:</strong> <a href="/apps/lerp/editorial-methodology">Methodology</a> · <a href="/apps/lerp/corrections-policy">Corrections Policy</a> · <a href="/apps/lerp/contact-transparency">Contact</a></div>',
+        '<div class="sidebar-author-meta"><strong>Author:</strong> IVG Design (I.V.Gusinski)<br/><strong>Runtime review:</strong> December 26, 2026 (<a href="/apps/lerp/rive/runtime-compatibility">evidence</a>)<br/><strong>Editorial standard:</strong> <a href="/apps/lerp/editorial-methodology">Methodology</a> · <a href="/apps/lerp/corrections-policy">Corrections Policy</a> · <a href="/apps/lerp/contact-transparency">Contact</a></div>',
       defaultStyle: false,
     },
   ],

@@ -1,7 +1,7 @@
 ---
 sidebar_position: 3
 title: Layout Script Protocol
-description: Programmatic control over Layout component sizing and positioning
+description: Layout script callbacks, authored grid and sizing behavior, and host evidence
 keywords:
   - rive
   - luau
@@ -27,7 +27,7 @@ import Term from '@site/src/components/Term';
 - Position children programmatically within layouts
 
 :::info Runtime signature for this course
-Web `2.42.1` backed by `runtime-v0.1.384` calls
+Web `2.61.0` backed by `68fb9d79c264` calls
 `resize(self, size: Vector, displayScale: number)`. The callback is optional;
 the runtime no-ops when it is absent. `displayScale` is device pixels per layout
 point. A presenting-surface scale change after a valid size redispatches
@@ -63,7 +63,7 @@ Layout Scripts extend <Term>Node</Term> Scripts to give you programmatic control
 - Data-driven layout systems
 
 :::note Runtime behavior rebaseline
-Web `2.42.1` includes layout and animation correctness fixes for integer grid
+Web `2.61.0` includes layout and animation correctness fixes for integer grid
 placement, bound keyframes, Yoga property writes, Solo sizing, nested Fill/Hug
 layout, layout consistency, and component-list parent discovery. These changes
 do not add Luau calls. Re-run the real custom-layout fixture after upgrading,
@@ -188,7 +188,7 @@ end
 - When parent layout changes
 - When the presenting-surface scale changes after a valid size
 
-If the callback is omitted, `runtime-v0.1.384` performs no script resize work.
+If the callback is omitted, `68fb9d79c264` performs no script resize work.
 An unchanged display scale does not trigger another callback. Existing
 `resize(self, size)` scripts remain valid, but new scale-aware code should use
 the full signature.
@@ -588,7 +588,7 @@ Your console output should display the proposed width and height for the hug lay
     { text: "resize()", correct: true },
     { text: "advance()" },
   ]}
-  explanation="resize() receives the granted size and display scale when it is implemented. At runtime-v0.1.384 it is optional, and a missing callback is a no-op."
+  explanation="resize() receives the granted size and display scale when it is implemented. At 68fb9d79c264 it is optional, and a missing callback is a no-op."
 />
 
 <Quiz
@@ -664,3 +664,11 @@ Your console output should display the proposed width and height for the hug lay
 
 - Continue to [Converter Script Protocol](/rive/protocols/converter-protocol)
 - Need a refresher? Review [Quick Reference](/quick-reference)
+
+## Released layout and scrolling changes
+
+The [scroll constraint guide](https://rive.app/docs/editor/constraints/scroll-constraint) now documents grid virtualization when every child of the scroll content is a list. Stack layouts are excluded. These authored options add no fields to Luau Layout. Test wrapping, hug sizes and aspect constraints at the actual viewport size.
+
+On the Web, the high-level runtime sets the displayed artboard’s scale from the canvas pixel ratio and layout scale factor. In both direct renderers the measured value followed device-scale changes from 1 to 2 and back to 1. The advanced binding places `displayScale` on Artboard. A script-held artboard picks up a nonzero host scale on advance. See [scale and sizing](/rive/runtime-compatibility#host-behavior).
+
+The host scale check does not exercise a Lua resize callback, a physical wheel gesture or grid culling. See [the layout record](/rive/rive-doc-errata#lerp-gap-040).

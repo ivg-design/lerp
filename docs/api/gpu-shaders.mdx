@@ -19,12 +19,12 @@ keywords:
 
 Low-level GPU APIs for shader assets, custom render passes, texture sampling, MSAA, post-processing, and 3D-style geometry.
 
-:::caution Preview / rollout-dependent
-This API family is early-access material. The runtime surface exists, but editor shader-asset workflow and packaging availability can vary by channel. Always guard optional shader handles and keep examples easy to disable when a workspace is not shader-enabled.
+:::caution Validate the actual host
+This API family is runtime/source-confirmed. Current official WGSL docs describe shader creation without an Early Access marker; actual editor/export and host support still require their own validation. Always guard optional shader handles and keep examples easy to disable when a workspace is not shader-enabled.
 :::
 
 :::warning Web host opt-in
-Web `2.42.1` adds the experimental JavaScript option
+Web `2.61.0` includes the experimental JavaScript option
 `enableGPUCanvas?: boolean`. It defaults to `false`; GPU Canvas content is not
 enabled merely because a file contains a shader or the Luau analyzer recognizes
 GPU types. This is host configuration, not a Luau input or global.
@@ -36,7 +36,7 @@ Use `context:shader(name)` for shader lookup and `GPUCanvas.format` for render-t
 
 ---
 
-## Enabling GPU Canvas on Web 2.42.1 {#enabling-gpu-canvas-on-web-2420}
+## Enabling GPU Canvas on Web 2.61.0 {#enabling-gpu-canvas-on-web-2420}
 
 Set `enableGPUCanvas: true` when the Web host imports a file from `src` or
 `buffer`:
@@ -68,15 +68,11 @@ Create a new `RiveFile` to change the mode. A deferred session records for one
 canvas, so a second `Rive` instance sharing that file re-imports it into its own
 session. If the selected runtime build cannot create a deferred session, it
 warns and imports in immediate mode; setting the flag alone is not proof that
-GPU Canvas content rendered. The LERP landing's bundled React Canvas `4.34.0`
-(resolving Canvas `2.42.0`, one wrapper patch behind the `2.42.1` direct
-target above; see [Runtime Compatibility
-Baseline](/rive/runtime-compatibility#landing-integration-lag)) forwards the
-same option to its resolved Canvas build. Do not explicitly combine GPU Canvas
+GPU Canvas content rendered. The landing uses React Canvas `4.45.0` with Canvas `2.61.0`. See the [consumer boundaries](/rive/runtime-compatibility#landing-integration-lag). Do not explicitly combine GPU Canvas
 with the shared offscreen renderer because the two rendering modes are
 incompatible.
 
-This option does not change the C++ `runtime-v0.1.384` Luau declarations or
+This option does not change the C++ `68fb9d79c264` Luau declarations or
 the Rive Luau LSP. It also does not establish editor packaging, export, RAV, or
 third-party host support. Test an exported GPU Canvas file in the exact host
 before relying on it. The LERP landing keeps the option off because its
@@ -203,7 +199,7 @@ elseif features.maxSamples >= 2 then
 end
 ```
 
-In the current Early Access source path, `context:features()` can fail when a
+In the current host-dependent source path, `context:features()` can fail when a
 deferred recorder has no replay device yet. Query it from a render-time method
 after a device/first frame is available, not at module scope. Size-less
 `canvas()` and `gpuCanvas()` handles may exist before allocation; dimensions can
@@ -229,7 +225,7 @@ if not shader then
 end
 ```
 
-The return type is optional because the shader asset may be missing, named differently, not compiled, not packaged, or unavailable in the current editor/runtime channel. Pass the asset name without the `.wgsl` extension.
+The return type is optional because the shader asset may be missing, named differently, not compiled, not packaged, or unavailable in the previously checked editor/runtime channel. Pass the asset name without the `.wgsl` extension.
 
 ### `context:canvas(desc?)`
 
@@ -469,8 +465,8 @@ The optional `sourceOffset` and `byteLength` arguments permit partial uploads:
 validates both source and destination ranges. In the August 14 Rive Beta MCP
 probe, a valid ranged write succeeded and both source- and destination-overflow
 cases were rejected. The Editor analyzer still reported `GPUBuffer` as an
-unknown global, so this remains a narrow runtime pass inside an Early Access
-surface rather than a broadly authorable GPU workflow.
+unknown global in that dated host. This remains a narrow historical runtime
+pass; it does not establish the previously checked editor/export or complete GPU workflow.
 
 ---
 
@@ -549,8 +545,9 @@ Use a texture view as a render attachment, MSAA resolve target, depth/stencil
 attachment, shader texture binding, or `Image:view()` result. The `format`
 field exists in the pinned source declaration, but live access in Rive Beta
 0.8.5390 build 5377 failed with
-`attempt to index userdata with 'format'`. Treat it as source-only Early Access
-material until an Editor/runtime probe succeeds.
+`attempt to index userdata with 'format'`. That dated failure remains unresolved
+for the tested host; source/reference availability does not replace a fresh
+successful access probe in the intended host.
 
 ---
 
@@ -704,7 +701,7 @@ Rules:
 
 - One offset per dynamic UBO binding.
 - Offsets are byte offsets into the `GPUBuffer`.
-- Use 256-byte alignment for dynamic UBO records.
+- Align dynamic UBO records to `features.minUniformBufferOffsetAlignment`.
 - The offset count must match the dynamic UBO binding count exactly.
 
 ---
@@ -819,6 +816,7 @@ export type RenderPassDesc = {
 
 ```lua
 export type ColorAttachment = {
+    depthSlice: number?,
     view: GPUTextureView?,
     resolveTarget: GPUTextureView?,
     loadOp: LoadOp?,
@@ -940,6 +938,7 @@ export type GPUFeatures = {
     maxTextureSize3D: number,
     anisotropicFiltering: boolean,
     texture3D: boolean,
+    depthSlice: boolean,
     textureArrays: boolean,
     colorBufferFloat: boolean,
     colorBufferHalfFloat: boolean,
@@ -951,6 +950,8 @@ export type GPUFeatures = {
     maxUniformBufferSize: number,
     maxSamplers: number,
     maxSamples: number,
+    minUniformBufferOffsetAlignment: number,
+    multisampledTextureRead: boolean,
 }
 ```
 
@@ -962,6 +963,9 @@ Important feature gates:
 | ETC2 compressed textures | `features.etc2` |
 | ASTC compressed textures | `features.astc` |
 | 3D textures | `features.texture3D` |
+| Render into a [3D slice](#depth-slices) | `features.depthSlice` |
+| Read individual samples | `features.multisampledTextureRead` |
+| Dynamic uniform offset alignment | `features.minUniformBufferOffsetAlignment` |
 | Texture arrays | `features.textureArrays` |
 | Anisotropic filtering | `features.anisotropicFiltering` |
 | Float color render targets | `features.colorBufferFloat` |
@@ -1102,7 +1106,7 @@ The GPU API does not provide a full scene graph, material system, lighting syste
 | Bind group mismatch | Match `@group` and `@binding` to bind group index and `slot` |
 | Luau rejects `vertexLayout`, `colorTargets`, `ubos`, `textures`, or `samplers` | Move nested descriptors into explicitly typed locals such as `{ VertexAttribute }`, `{ VertexBufferLayout }`, `{ ColorTarget }`, `{ UBOEntry }`, `{ TextureEntry }`, and `{ SamplerEntry }` |
 | `getBindGroupLayout` is unavailable or mismatched | Confirm the pipeline was built with an auto layout for that group, or use explicit `GPUBindGroupLayout.new(...)` |
-| Dynamic UBO offset mismatch | Use layout binding order and 256-byte alignment |
+| Dynamic UBO offset mismatch | Use layout binding order and the reported `minUniformBufferOffsetAlignment` |
 | MSAA resolve fails | Match formats/sample counts; do not sample MSAA textures directly |
 | Image sampling example cannot start | Add the required Rive image asset or update the script's asset-name constant |
 | Texture output looks blurry | Match `GPUCanvas` dimensions to display size, choose the intended `GPUSampler` and `ImageSampler`, and avoid accidental UV minification |
@@ -1116,3 +1120,28 @@ The GPU API does not provide a full scene graph, material system, lighting syste
 - [Core Types: Mat4](/api/core-types#mat4)
 - [Assets: Image](/api/assets#image)
 - [Runtime Compatibility Baseline](/rive/runtime-compatibility)
+
+## GPUTarget and host frames
+
+`context:gpuTarget(): GPUTarget?` can be nil. It requires a suitable recording ORE host that exposes its target, unlike an ordinary offscreen GPUCanvas. GPUTarget has width, height, format, sampleCount, an optional view and beginRenderPass. Re-read view each frame; a view retained across resize can fail. Derive pipeline/attachment formats and sample counts from the target. A render-pass descriptor needs a color or depth/stencil attachment and passes must finish. Current official shader docs no longer carry a blanket EA marker; exact editor/export/host support still requires observed evidence.
+
+## 3D texture slices {#depth-slices}
+
+The 2.61.0 Luau wrapper exposes `GPUFeatures.depthSlice` and an optional `ColorAttachment.depthSlice`. The [features](https://rive.app/docs/scripting/api-reference/gpu/gpu-features) and [attachment](https://rive.app/docs/scripting/api-reference/gpu/color-attachment) pages reviewed on December 26 omit this member. Treat it as source-confirmed. A supported 3D render target and a compatible device are required.
+
+```lua title="web-261-slice.luau"
+--!strict
+-- The caller supplies a renderable 3D view and the depth of its selected mip.
+local function colorSlice(context: Context, view: GPUTextureView, depth: number, index: number): ColorAttachment?
+    local features = context:features()
+    if not (features.texture3D and features.depthSlice) then return nil end
+    if index % 1 ~= 0 or index < 0 or index >= depth then return nil end
+    return { view = view, depthSlice = index, storeOp = "store" }
+end
+
+return { colorSlice = colorSlice }
+```
+
+Call this after device attachment, when the recorder can report features. Use a zero-based whole slice within the selected mip’s depth. The wrapper rejects negative or fractional numeric slices and the reserved sentinel or larger values. Omit this field for a 2D target. The helper only builds a descriptor. Neither tested Web host provided a presenting target, and no 3D pass was rendered.
+
+Check `minUniformBufferOffsetAlignment` before using a dynamic offset and `multisampledTextureRead` before sampling a multisampled texture. Storage texture loads, compute-written geometry, readbacks and replay ordering depend on the backend. A native or AnimaScript implementation adds no general Luau compute entry point. Recreate device resources after loss and validate uploads and pass order on the target device.

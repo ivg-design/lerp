@@ -7,10 +7,10 @@
     "dev:https": "next dev --experimental-https",
     "build": "next build",
     "start": "next start",
-    "lint": "next lint"
+    "lint": "eslint ."
   },
   "dependencies": {
-    "@rive-app/react-canvas": "4.34.0",
+    "@rive-app/react-canvas": "4.45.0",
     "next": "^16.3.4",
     "react": "^19.2.4",
     "react-dom": "^19.2.4"
@@ -19,6 +19,8 @@
     "@types/node": "^22.0.0",
     "@types/react": "^19.2.14",
     "@types/react-dom": "^19.2.3",
+    "eslint": "9.39.5",
+    "eslint-config-next": "16.3.4",
     "playwright": "^1.58.2",
     "typescript": "^5.7.0"
   }

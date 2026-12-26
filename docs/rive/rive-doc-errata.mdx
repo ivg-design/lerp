@@ -1,6 +1,6 @@
 ---
 title: Rive Script Errata
-description: Living tracker of Rive scripting documentation corrections discovered during editor validation
+description: December 26, 2026 source, browser, analyzer and editor limits for Web 2.61.0
 keywords:
   - rive
   - scripting
@@ -10,6 +10,84 @@ keywords:
 ---
 
 # LERP Rive Documentation Errata Tracker
+
+**Last revalidated on December 26, 2026** for LERP **1.5.0**, Web **2.61.0**, untagged C++ `68fb9d79c2644da77e2742a48f54b334f23ac641` and the December 18 official reference. React Canvas **4.45.0** now resolves Canvas **2.61.0**, closing the landing lag tracked in GAP-026.
+
+The browser results below use the published Canvas and WebGL2 packages in Chromium. Signed tests use a pre-existing seven-scene control file. The separate native drawing-pass tests cover CPU and scripting. The last read-only editor reference comparison recorded here is August 31, 2026. No new Editor or MCP session was run. See the [full compatibility table](/rive/runtime-compatibility).
+
+## December 26 corrections
+
+### LERP-GAP-028 · First selection in a visual Transition {#lerp-gap-028}
+
+The [Transition reference](https://rive.app/docs/scripting/api-reference/interfaces/transition) describes a first change with an absent outgoing child. Its tutorial link points to a different condition protocol. The [actual dispatch](https://github.com/rive-app/rive-runtime/blob/68fb9d79c2644da77e2742a48f54b334f23ac641/src/scripted/scripted_transition.cpp) requires nonempty previous and next selections. Both Web hosts initialized and settled on the first child without `changed`. Forward, reverse, interruption and completion ran. Keep optional-child guards. The unmanaged incoming design-child branch remains source-only. Use the [visual Transition lesson](/rive/protocols/transition-protocol).
+
+### LERP-GAP-029 · Grid virtualization {#lerp-gap-029}
+
+The [scroll constraint guide](https://rive.app/docs/editor/constraints/scroll-constraint) now describes virtualization for grids whose scroll content has only list children. Stack layouts are excluded. This supersedes earlier one-axis wording. The review did not exercise culling or an editor toggle.
+
+### LERP-GAP-030 · GPU tiers {#lerp-gap-030}
+
+The public reference describes shader creation. `enableGPUCanvas` is a separate experimental Web import option. Both signed Web tests returned nil for `context:gpuTarget()`. No presenting target, device-loss recovery or editor rollout is certified.
+
+### LERP-GAP-031 · Font reads and writes {#lerp-gap-031}
+
+A nullable read type permits a nil assignment in the static analyzer. The [runtime setter](https://github.com/rive-app/rive-runtime/blob/68fb9d79c2644da77e2742a48f54b334f23ac641/src/lua/lua_properties.cpp) requires a Font. Both Web hosts rejected that write with `Font expected, got nil`. Test for nil on read and assign a real Font. The image property has separate clearing rules.
+
+### LERP-GAP-032 · Missing caret position {#lerp-gap-032}
+
+The [Text reference](https://rive.app/docs/scripting/api-reference/text/text) describes an empty case in prose, while the signature lists three numbers. Both signed Web tests returned nil for all three variables on empty text. Guard before using coordinates.
+
+### LERP-GAP-033 · Listener ownership {#lerp-gap-033}
+
+The released property wrappers retain a reference for a listener. Save the callback identity and explicitly unsubscribe it. Removing a listener and replacing a nested model have separate lifetime effects. Source-confirmed, with no new listener-lifetime stress test.
+
+### LERP-GAP-034 · Compiled and script host features {#lerp-gap-034}
+
+A compiled AnimaScript module can use a different execution backend. Worker, job, memory and audio facilities cannot be assumed on Luau scripts loaded with `require`. The optional network surface is covered in [GAP-043](#lerp-gap-043).
+
+### LERP-GAP-035 · Reported events {#lerp-gap-035}
+
+The [reported-event reference](https://rive.app/docs/scripting/api-reference/artboards/reported-event) and runtime expose `delaySeconds`. Guard the nullable event returned by the listener context. The updated sample passes static analysis. A new timed event dispatch was not measured.
+
+### LERP-GAP-036 · Signed controls and course samples {#lerp-gap-036}
+
+The seven-scene browser control executed in both published hosts with normal pre-roll. The nine new course scripts and their examples are checked separately with the analyzer. A control file cannot prove that another script was exported correctly or that an editor offers its attachment UI.
+
+### LERP-GAP-037 · Secondary input reaches both Web hosts {#lerp-gap-037}
+
+The earlier Web limitation no longer reproduced. The [Web bridge](https://github.com/rive-app/rive-wasm/blob/69a11004b92922795d0a6b77473a451799b42e74/js/src/utils/registerTouchInteractions.ts) maps DOM button 2 to the runtime’s secondary button 1. In `pointer_button_secondary.riv`, the primary press left `clicked` false and raised no event. The secondary press set it true and raised `Boom`. A separate control forwarded pointer coordinates and keyboard state. These are software events. Capture, real hardware and other platforms remain separate tests.
+
+### LERP-GAP-038 · Mask and additive rendering {#lerp-gap-038}
+
+Historical comparisons showed backend differences for authored masks and partial additive amounts. Those exact comparisons were not repeated. Released [renderer bindings](https://github.com/rive-app/rive-runtime/blob/68fb9d79c2644da77e2742a48f54b334f23ac641/src/lua/renderer/lua_renderer.cpp) accept additive image and mesh blending. The current identity Paint and instanced mesh checks leave additive-image pixels unverified.
+
+### LERP-GAP-039 · Font and input scope {#lerp-gap-039}
+
+Both renderers drew raw glyphs and changed pixels when an authored font changed. A web fallback check requested weight 700. The previous fixed-width word-break and TextInput composition results remain historical. No new physical IME or regular-text selection result is claimed.
+
+### LERP-GAP-040 · Layout and wheel scope {#lerp-gap-040}
+
+The browser host reported scale changes from 1 to 2 to 1. The signed scroll example reported cumulative offsets −120 and −150. Neither check exercised a Lua layout resize callback, a physical trackpad, nested drag arbitration or every grid axis.
+
+### LERP-GAP-041 · Color differs even when drawing succeeds {#lerp-gap-041}
+
+The offscreen WebGL2 control matched green, half-opacity red over black and restored white. Canvas returned white and gray for the first two checks, then correctly restored white. Both hosts produced the expected two mesh triangles and matched the forward and interrupted reverse Transition blend pixels. That last result supersedes the earlier WebGL2 failure for the tested offscreen path only.
+
+### LERP-GAP-042 · 3D attachment slice missing from docs {#lerp-gap-042}
+
+The [capability writer](https://github.com/rive-app/rive-runtime/blob/68fb9d79c2644da77e2742a48f54b334f23ac641/src/lua/lua_scripted_context.cpp) and [pass reader](https://github.com/rive-app/rive-runtime/blob/68fb9d79c2644da77e2742a48f54b334f23ac641/src/lua/renderer/lua_gpu.cpp) expose `depthSlice` where the public feature and attachment tables omit it. Use the [guarded descriptor](/api/gpu-shaders#depth-slices) only on suitable devices. Static acceptance leaves hardware behavior open.
+
+### LERP-GAP-043 · Fetch registration and network permission {#lerp-gap-043}
+
+Canvas reported nil for fetch and no Context decoder. WebGL2 reported a function and refused empty input with `decodeFile: empty buffer`. Both script fetch and Cloud were off by default. No request, successful file decode or account session was attempted. Check [host policy and API scope](/api/data-input#current-optional-host-services).
+
+### LERP-GAP-044 · Authored pass and current draw order {#lerp-gap-044}
+
+An authored value alone cannot predict stacking. The same Web pixel changed from green to gold to red after a keyframe and a binding update. The exact native runtime tests separately exercised the Lua methods and rejected out-of-range draws. See [the pass example](/api/scene#drawing-passes).
+
+## Historical tracker through September 14, 2026
+
+The following entries retain their original observations, wording, dates and open questions. Use the December records above for current package, landing and host status.
 
 Last revalidated against the released runtime boundary: 2026-09-14 (direct
 Web `2.42.1` line -> C++ `runtime-v0.1.384`, npm gitHead

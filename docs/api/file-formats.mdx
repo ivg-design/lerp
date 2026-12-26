@@ -22,8 +22,8 @@ Layout, Converter, and listener protocols.
 
 :::info Evidence tier
 The signatures on this page match the current public Rive docs and the current
-editor/LSP FileFormat declarations. They are not C++ runtime-v0.1.384 Context
-methods. The exact Web `2.42.1` target consumes exported text documents as Blob
+editor/LSP FileFormat declarations. They are not C++ 68fb9d79c264 Context
+methods. The exact Web `2.61.0` target consumes exported text documents as Blob
 assets through `context:blob(name)`.
 :::
 
@@ -258,7 +258,7 @@ editor:requestDraw() -> ()
 ```
 
 Current public docs additionally list `shader`, `canvas`, `gpuCanvas`,
-`features`, and `decodeImage`. The live built-in reference read for this audit
+`features`, and `decodeImage`. The live built-in reference read in the earlier audit
 ended at `requestDraw`, so treat those later GPU/image helpers as public-docs
 evidence until the selected editor exposes them.
 
@@ -309,7 +309,7 @@ if document then
 end
 ```
 
-At `runtime-v0.1.384`, Blob exposes only `name`, `size`, and `data`;
+At `68fb9d79c264`, Blob exposes only `name`, `size`, and `data`;
 `Blob:asString()` does not exist. `data` is `nil` for a zero-byte Blob, so check
 `size` or guard `data` before calling `buffer.tostring`.
 
@@ -324,7 +324,7 @@ asset name or bytes.
   exported documents.
 - Keep per-view state in each `FormatView`; do not hide it in pure analysis
   callbacks.
-- Treat FileFormat callbacks as current editor contracts, then validate the
+- Treat FileFormat callbacks as editor contracts, then validate the
   runtime Blob consumer in the exact release lane.
 
 ## See also

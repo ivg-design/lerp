@@ -1032,14 +1032,13 @@ end
 The target source also supports `getFont` and `getBlob`. A detached instance
 created with `viewModel:instance()` advances at frame end when owned by a
 scripted wrapper, so trigger/listener state can reset on the next frame. Do
-not rely on detached triggers staying latched. A property-valued Font is
-opaque and cannot be cleared with `nil` from Luau; Blob properties accept Blob
+not rely on detached triggers staying latched. A property-valued Font has the richer [Font API](/api/text) and cannot be cleared with `nil` in the exact runtime setter; Blob properties accept Blob
 userdata, buffers, strings, and `nil`, with empty payloads distinct from nil.
-The current editor type checker requires an explicit `property :: any` cast
+The previously tested editor type checker requires an explicit `property :: any` cast
 for the buffer/string/nil setter forms.
 
 Global ViewModel lookup and the typed asset-property paths remain
-source-confirmed in the exact `runtime-v0.1.384` target. The earlier Rive Beta
+source-confirmed in the exact `68fb9d79c264` target. The earlier Rive Beta
 0.8.5390 (build 5377) probe independently passed the typed property and Blob
 runtime checks. This downstream audit executed the bundled landing assets, but
 not a focused exported scripting fixture for these calls, so source support
@@ -1115,7 +1114,15 @@ ViewModels are the bridge between animation data and scripts. Use `context:viewM
 
 ---
 
+## Replacing a nested model
+
+Use a compatible ViewModel instance when assigning a nested property’s `value`. The 2.61.0 source follows the parent replacement path and notifies dependent wrappers. Keep listener removal paired with the object and callback you registered. Verify the actual replacement in the host, especially for recycled list rows. A serialized ID alone cannot establish which instance is live.
+
 ## Next Steps
 
 - Continue to [Pointer Events](/advanced/game-logic)
 - Need a refresher? Review [Quick Reference](/quick-reference)
+
+## Listener ownership at the Web 2.61.0 boundary
+
+Both `property:addListener(callback)` and `property:addListener(userdata,callback)` are source-backed, with matching removeListener overloads. The wrapper now stores a strong propertySelfRef for each subscription; letting a local variable go out of scope is not an unsubscribe operation. Keep the callback identity and explicitly remove it when the subscription ends; userdata/callback captures can otherwise retain object graphs. The older blanket keep-handles-alive explanation is historical, not the current lifetime rule. Trigger/list delivery and bounded module top-level execution still require behavior tests for the actual host. AnimaScript jobs/workers are not Luau APIs.

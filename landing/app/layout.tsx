@@ -1,3 +1,4 @@
+import courseCounts from '@/data/course-counts.json';
 import type { Metadata } from "next";
 import { JetBrains_Mono, Nunito } from "next/font/google";
 import ViewportScale from "@/components/ViewportScale";
@@ -16,7 +17,7 @@ const OG_IMAGE = `${SITE_URL}/og-image_sm.png`;
 export const metadata: Metadata = {
   title: "Learn Rive Luau Scripting — Free LERP Course",
   description:
-    "Interactive Luau scripting lessons for Rive. 90 docs and reference pages, 222 exercises, 203 quizzes across 8 parts. Free forever, MIT licensed, no account required.",
+    `Interactive Luau scripting lessons for Rive. ${courseCounts.docsPages} docs and reference pages, ${courseCounts.exercises} answer-checker exercises, ${courseCounts.quizzes} quizzes across 8 parts. Free forever, MIT licensed, no account required.`,
   metadataBase: new URL(SITE_ROOT),
   alternates: {
     canonical: SITE_ROOT,
@@ -41,7 +42,7 @@ export const metadata: Metadata = {
   openGraph: {
     title: "Learn Rive Luau Scripting — Free LERP Course",
     description:
-      "Interactive Luau scripting lessons for Rive. 90 docs and reference pages, 222 exercises, 203 quizzes. Free forever, MIT licensed.",
+      `Interactive Luau scripting lessons for Rive. ${courseCounts.docsPages} docs and reference pages, ${courseCounts.exercises} answer-checker exercises, ${courseCounts.quizzes} quizzes. Free forever, MIT licensed.`,
     url: SITE_ROOT,
     siteName: "LERP",
     type: "website",
@@ -51,7 +52,7 @@ export const metadata: Metadata = {
         url: OG_IMAGE,
         width: 1200,
         height: 600,
-        alt: "LERP — Luau Education for Rive Professionals. 90 docs and reference pages, 222 exercises, 203 quizzes.",
+        alt: `LERP — Luau Education for Rive Professionals. ${courseCounts.docsPages} docs and reference pages, ${courseCounts.exercises} answer-checker exercises, ${courseCounts.quizzes} quizzes.`,
         type: "image/png",
       },
     ],
@@ -60,7 +61,7 @@ export const metadata: Metadata = {
     card: "summary_large_image",
     title: "Learn Rive Luau Scripting — Free LERP Course",
     description:
-      "Interactive Luau scripting lessons for Rive. 90 docs and reference pages, 222 exercises, 203 quizzes. Free forever.",
+      `Interactive Luau scripting lessons for Rive. ${courseCounts.docsPages} docs and reference pages, ${courseCounts.exercises} answer-checker exercises, ${courseCounts.quizzes} quizzes. Free forever.`,
     images: [
       {
         url: OG_IMAGE,
@@ -128,7 +129,7 @@ const jsonLd = {
       url: `${SITE_URL}/`,
       name: "LERP — Luau Education for Rive Professionals",
       description:
-        "Interactive Luau scripting lessons for Rive. 90 docs and reference pages, 222 exercises, 203 quizzes across 8 parts. Free forever, MIT licensed, no account required.",
+        `Interactive Luau scripting lessons for Rive. ${courseCounts.docsPages} docs and reference pages, ${courseCounts.exercises} answer-checker exercises, ${courseCounts.quizzes} quizzes across 8 parts. Free forever, MIT licensed, no account required.`,
       isPartOf: { "@id": `${SITE_URL}/#website` },
       about: { "@id": `${SITE_URL}/#course` },
       primaryImageOfPage: {
@@ -158,7 +159,7 @@ const jsonLd = {
       name: "LERP: Luau Education for Rive Professionals",
       alternateName: "LERP",
       description:
-        "A free, self-paced course for learning Rive's Luau scripting runtime through 90 docs and reference pages, 222 hands-on exercises, and 203 quizzes. Covers Luau fundamentals, type system, OOP patterns, Rive protocols, Drawing API, ViewModels, procedural animation, physics, early-access GPU shaders, and guided projects.",
+        `A free, self-paced course for learning Rive's Luau scripting runtime through ${courseCounts.docsPages} docs and reference pages, ${courseCounts.exercises} answer-checker exercises, and ${courseCounts.quizzes} quizzes. Covers Luau fundamentals, type system, OOP patterns, Rive protocols, Drawing API, ViewModels, procedural animation, physics, host-dependent GPU shaders, and guided projects.`,
       url: COURSE_URL,
       provider: { "@id": "https://forge.mograph.life/#organization" },
       creator: { "@id": "https://forge.mograph.life/#creator" },
@@ -193,6 +194,8 @@ const jsonLd = {
         "Rive Path Effect Protocol",
         "Rive Listener Protocol and actions",
         "Rive Transition Condition Protocol",
+        "Rive visual Transition Protocol",
+        "Raw Text and Font shaping",
         "Core types (Vec2, Mat2D, AABB, Color)",
         "Rive Drawing API (Path, Paint, Renderer)",
         "ViewModel data binding",
@@ -303,9 +306,9 @@ const jsonLd = {
           "@type": "Course",
           name: "Part 5: Rive Integration",
           description:
-            "Rive scripting environment, script types, capability matrix, inputs, AI agent, and protocol lessons for Node, Layout, Converter, Path Effect, ListenerAction, TransitionCondition, ScriptedInterpolator, Util, and Test scripts.",
+            "Rive scripting environment, script types, capability matrix, inputs, AI agent, and protocol lessons for Node, Layout, Converter, Path Effect, ListenerAction, TransitionCondition, visual Transition, ScriptedInterpolator, Util, and Test scripts.",
           url: `${SITE_URL}/rive/environment`,
-          numberOfLessons: 15,
+          numberOfLessons: 16,
           educationalLevel: "Intermediate",
           teaches: [
             "Rive scripting environment",
@@ -319,6 +322,7 @@ const jsonLd = {
             "ListenerAction Protocol",
             "Listener Protocol",
             "Transition Condition Protocol",
+            "Visual Transition Protocol",
             "ScriptedInterpolator Protocol",
             "Util Protocol",
             "Test Protocol",
@@ -328,7 +332,7 @@ const jsonLd = {
           "@type": "Course",
           name: "Part 6: Advanced Rive Scripting",
           description:
-            "Core types (Vec2, Mat2D, AABB, Color), Drawing API, ViewModels, Listener Protocol, game logic, instantiation, procedural animation, and early-access GPU shaders.",
+            "Core types (Vec2, Mat2D, AABB, Color), Drawing API, ViewModels, Listener Protocol, game logic, instantiation, procedural animation, and host-dependent GPU shaders.",
           url: `${SITE_URL}/advanced/core-types`,
           numberOfLessons: 8,
           educationalLevel: "Advanced",
@@ -339,7 +343,7 @@ const jsonLd = {
             "Game logic and hit detection",
             "Dynamic instantiation",
             "Procedural animation",
-            "Early-access GPU shaders and GPUCanvas rendering",
+            "Host-dependent GPU shaders and GPUCanvas rendering",
           ],
         },
         {
@@ -465,7 +469,7 @@ const jsonLd = {
       "@id": `${SITE_URL}/#curriculum`,
       name: "LERP Course Curriculum",
       description:
-        "Eight-part curriculum covering Luau fundamentals through advanced Rive scripting, guided projects, and early-access shader labs.",
+        "Eight-part curriculum covering Luau fundamentals through advanced Rive scripting, guided projects, and host-dependent shader labs.",
       numberOfItems: 8,
       itemListOrder: "https://schema.org/ItemListOrderAscending",
       itemListElement: [
